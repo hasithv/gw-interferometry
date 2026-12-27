@@ -1,0 +1,134 @@
+\input{common}
+\newcommand{\shortname}{Asymmetric arm beams}
+\begin{document}
+\headline{A wider end spot for neutron-star observations}{Thermal averaging, diffraction and the laser cost of misalignment}
+\begin{abstract}
+Can the input and end mirrors of a gravitational-wave detector share one resonant field while sampling different surface areas? In a 4 km cavity model the asymmetric prescription C5 gives equivalent spot radii of 132 and 161 mm. At a 1 MW mean arm target with opposing mirror tilts of 3 nrad, the projected binary neutron star range rises from 439 to 699 Mpc relative to our baseline Gaussian calculation. Against a reconstructed conical design the gain is only 1\% at equal circulating power. C5 needs about half as much laser power to reach that operating point. We trace this difference to the perturbed optical fields and quantify the dependence on aperture and low-order mirror correction.
+\end{abstract}
+
+\section{What a broad beam buys}
+Light samples an average of the moving mirror surface. For a normalized intensity $w=I/\int I\,dA$ and a local displacement $u$ the measured displacement is $x=\int wu\,dA$. Its spectrum depends on the correlations of different patches,
+\begin{equation}
+ S_x(f)=\iint w(\mathbf r)w(\mathbf r') S_u(\mathbf r,\mathbf r',f)\,dA\,dA'.
+\end{equation}
+When these correlations are short compared with the beam size, $S_x$ is proportional to $\int w^2dA$. Define $A_{\rm eff}=1/\int w^2dA$ and $w_{\rm eq}=\sqrt{A_{\rm eff}/\pi}$. A Gaussian with intensity proportional to $\exp(-2r^2/w_0^2)$ gives $w_{\rm eq}=w_0$. For rings and broad beams this radius expresses thermal averaging. It need not coincide with any visible edge.
+
+\fig{.54}{spots}{A single resonant field makes two different spots. The input mirror admits the injected field. The end mirror can use more of its coated surface. Spot images show normalized intensity.}
+
+In the reference coating budget the input and end mirrors contribute approximately 32\% and 68\% of the coating Brownian power at 100 Hz. A broad end spot therefore earns a large thermal benefit. The injected field also has to pass through a 170 mm radius launch pupil. Putting the broadest spot there can waste power. These constraints motivate the asymmetric design.
+
+\section{Designing two spots that propagate into one another}
+The profiles of the two spots cannot be chosen independently. Removing the spherical phase from the axisymmetric Fresnel integral leaves a finite Hankel transform. With radial quadrature weights $b_j$ for $r\,dr$, the matrix in power-normalized coordinates is
+\begin{equation}
+ T_{ij}=\frac{k}{L}\sqrt{b_i b_j}\,J_0(kr_i r_j/L),
+ \qquad k=2\pi/\lambda .
+\end{equation}
+Order the real eigenvectors by decreasing magnitude of their eigenvalues. Keep 19, multiplying each negative-eigenvalue vector by $i$. The resulting basis $B$ satisfies $TB\simeq B^*$ when the retained eigenvalue magnitudes are near unity. In fact $TB=B^*\operatorname{diag}(|d_j|)$. This explains the use of the conjugate pair
+\begin{equation}
+ v_I=Bc,\qquad v_E=B\bar c,\qquad
+ h_j(r)=\frac{r^2}{2L}+\frac{\arg v_j(r)-\arg v_j(0)}{k}.
+\end{equation}
+The mirror sag $h_j$ follows the unwrapped phase. Real coefficients give identical targets. Complex coefficients let us spend more area on one end. These are trial profiles. We insert both surfaces in the Fresnel propagator $P$, recompute the eigenmode of the reciprocal round trip $P^{\mathrm T}P$, and check diffraction and coupling. The transpose implements reverse propagation, which remains lossy at a finite aperture.
+
+\subsection{Search and verification}
+The local search uses 38 real coordinates before normalization. Its cost rewards small weighted $\int w^2dA$ and penalizes diffraction, input power beyond the pupil, surface slope and curvature, tilt sensitivity, and coupling to selected acoustic modes. The thermal weights are a search heuristic. The evaluation uses finite elastic cylinders and the spatial sensitivity of the readout. The released search starts at C3, tests 270 seeded perturbations and applies two bounded-iteration quasi-Newton refinements. Its acoustic penalty samples 134 retained groups of nearby modes from earlier candidates. A low score on those windows cannot certify stability against every acoustic mode.
+
+We supply the resulting sag functions and incident mode independently of eigensolver conventions. The C5 input has approximately 169 parts per million (ppm) of its ideal power beyond 170 mm. Its end spot occupies considerably more area. This is related to previous asymmetric cavity and coating-noise studies \cite{asym,limits}. Our contribution is a particular pair of surfaces and a set of comparisons under specified constraints.
+
+\fig{.98}{tilts}{Left, intensities integrate to one over area. Right, laser demand with the power recycling set once at opposing 1 nrad. The 340 W crossing is a static power limit. It gives no dynamical stability threshold.}
+
+\section{From a prescription to strain}
+The model uses 4 km arms, 1064 nm light, 105 kg test masses and a 450 mm diameter by 300 mm silica elastic model at 295 K. The reflective radius can reach 211.765 mm. The reconstructed cone uses 170 mm and the scaled annular design uses about 196 mm. All use the same launch radius. We assume 1.4\% input transmission, 75 ppm fixed arm loss plus computed diffraction, 200 ppm relay loss per traversal and 75\% laser delivery.
+
+\subsection{Surface errors and alignment}
+We stretch four measured LIGO maps \cite{maps} in radius from 160 mm to a common 211.765 mm coordinate, preserving heights. Arms X and Y use ITM07/ETM13 and ITM08/ETM15. Remove piston, tilt and focus, then 95\% of a capped, intensity-weighted Zernike fit through order six. The low-order fit is limited to 80 nm peak to valley. For the remaining low-order end error $e$ let $x=(r/a)^2$ with $a$ the reflective radius. Minimizing $\langle (e+p+cx)^2\rangle$ over piston $p$ and curvature $c$ with the nominal end intensity as weight gives
+\begin{equation}
+ c=-\frac{\langle xe\rangle-\langle x\rangle\langle e\rangle}
+ {\langle x^2\rangle-\langle x\rangle^2}.
+\end{equation}
+Clip $c$ to $\pm8$ nm and apply $c(x-\langle x\rangle)$ once for all tilts. Both arms then experience the same pair of mirror slopes. We test opposing 1 and 3 nrad per mirror and same-sign 3 nrad along one axis. The length is held on resonance. Those surfaces were used during development, so these cases measure sensitivity on known maps.
+
+\subsection{What is recomputed}
+For each arm solve the perturbed carrier and sidebands. Store the complex reflected ports, displacement response and vacuum covariance. For each power, reintroduce radiation-pressure motion and recombine the two arms with the recycling optics. The squeezed input has 18 dB squeezing with 10 mrad jitter, injection and output efficiencies of 96\% and 96.5\%, extraction loss of 500 ppm and filter loss of 30 ppm. Vacuum entering through loss dilutes the benefit.
+
+The quantum budget uses a calibrated ratio. Compute the perturbed noise power divided by squared gravitational-wave transfer, interpolate its log correction to a smooth optical model and multiply the published reference quantum spectrum by the predicted change relative to its reference setting. For thermal noise we perturb the mirror surface and propagate the readout backward. The product of the forward field and adjoint field gives a spatial displacement weight that can differ from the circulating intensity. The finite-cylinder solver uses this pressure distribution to evaluate relative elastic dissipation. We rescale the reference thermal spectra with these ratios. Other reference terms include suspension, gas, seismic and Newtonian noise. We use the baseline and optimistic projections of Sun et al.\ \cite{asharp}. In the optimistic proxy, classical terms stay fixed at the optimistic target while the Gaussian optical response changes. This proxy does not establish that such coatings can be made.
+
+\subsection{The astrophysical metric}
+Use a single detector, a source-frame nonspinning $1.4+1.4\,M_\odot$ binary, IMRPhenomD amplitudes without tidal corrections, and a threshold of 8. For optimal orientation at redshift $z$,
+\begin{equation}
+ \rho^2(z)=4\int_{3\unit}^{6000\unit}
+ \frac{|\tilde h(f,z)|^2}{S_h(f)}\,df,\qquad
+ D_{\rm range}^3=3\int\Pr[w_{\rm sky}\rho(z)>8]\,
+ \frac{D_c^2}{1+z}\frac{dD_c}{dz}\,dz .
+\end{equation}
+$D_c$ is comoving distance in a flat cosmology with $\Omega_m=0.3065$ and $H_0=67.9$ km/s/Mpc. The probability averages antenna response and inclination. The factor $1/(1+z)$ converts source time to observer time. We tabulate orientations using $2^{20}$ Sobol points and evaluate the final range over 768 redshift bins. This distance summarizes a sensitive volume for a constant source-frame rate. It is neither a horizon nor a detection count.
+
+\section{Three comparisons that answer different questions}
+\subsection{Targeting 1 MW}
+Set the power recycling transmission at 1 nrad. For each design adjust squeezing filter width and detuning between 15 and 60 Hz, and signal recycling transmission between 25 and 55\%. Use at most 260 simplex evaluations per fit with reference settings as fallbacks. Hold those settings at 3 nrad, adjusting laser power up to 340 W to reach the target. Arm power means the mean of X and Y.
+
+\begin{table}[!htb]\centering\small
+\caption{The nominal comparison at opposing 3 nrad. Both designs reach 1 MW per arm. The radii and areas describe the ideal modes. The ASDs include the specified perturbation and have units $10^{-24}/\sqrt{\mathrm{Hz}}$.}
+\begin{tabular}{@{}lrr@{}}\toprule
+Quantity & Gaussian & C5 \\\midrule
+Equivalent input / end radii (mm)&53.0 / 62.0&132.1 / 160.5\\
+Effective input / end areas (cm$^2$)&88 / 121&548 / 810\\
+Coating Brownian ASD at 100 Hz&1.3875&0.4430\\
+Total ASD at 100 Hz&1.7550&0.9066\\
+Required laser power (W)&222.5&304.9\\
+Binary neutron star range (Mpc)&439.4&698.7\\\bottomrule
+\end{tabular}
+\end{table}
+
+The coating contribution falls by a factor of 3.13. The total falls by 1.94 because other components remain. The conical design \cite{cone} is a much harder test. Its coating ASD is 0.4513 in the same units. At 1 nrad its range is 695.9 Mpc versus 699.6 for C5. At 3 nrad its demand reaches 708.8 W, so the cap limits it to 0.480 MW. Its original readout then yields just 295.2 Mpc. Retuning at that power raises the result to 648.8 Mpc, and allowing the requested 708.8 W gives 693.0 Mpc with the original tune. The 295.2 Mpc result mostly diagnoses a mismatched operating point.
+
+\subsection{Equal arm power and equal laser budget}
+For each power recycling transmission $T$ in the interval 1--7\%, compute the required laser watts $W_j(T)$ for 1 MW in tilt case $j$. Choose one mirror for all three cases by minimizing the largest demand,
+\begin{equation}
+ T_*=\arg\min_T\max_j W_j(T),\qquad
+ P_{\rm held}=\min\left(1.50,\frac{340}{\max_j W_j(T_*)}\right)
+ \quad\text{in MW per arm}.
+\end{equation}
+Use either 0.50 MW for everyone or $P_{\rm held}$ per design. Tune the readout separately for each protocol at 1 nrad and then freeze it. This optimizes the power that can be maintained. It need not maximize distance over every power.
+
+\begin{table}[!htb]\centering\small
+\caption{Opposing 3 nrad per mirror. Distances in Mpc. The low-frequency diagnostic uses the held-power broadband tune integrated over 10--30 Hz only. H7 is a symmetric broad competitor. The two ring variants reoptimize the annular prescription \cite{ring}.}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+&\multicolumn{2}{c}{Equal 0.50 MW}&\multicolumn{3}{c}{Common 340 W ceiling}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Design&Laser (W)&Range&Held MW&Range&Low band\\\midrule
+C5 &150.4&657.9&1.130&704.6&236.0\\
+H7 &156.3&649.8&1.088&692.9&235.9\\
+Cone, reconstructed &306.2&651.6&0.555&658.6&242.9\\
+Ring, 12 terms &126.7&602.4&1.342&642.7&228.4\\
+Ring, 4 terms &123.0&601.2&1.382&642.1&227.9\\
+Scaled ring &121.5&592.4&1.399&631.8&227.2\\
+Optimistic Gaussian &111.3&576.4&1.500&613.1&224.9\\
+Baseline Gaussian &111.3&428.2&1.500&444.0&200.3\\\bottomrule
+\end{tabular}
+\end{table}
+
+\fig{.99}{beams}{Strain ASDs in units of $10^{-24}/\sqrt{\mathrm{Hz}}$ for opposing 3 nrad. The cone and C5 nearly coincide at equal power. The separation widens in the sensitive midband when each can use its own sustainable power. The range calculation uses the full grid.}
+
+C5 improves on the reconstructed cone by 0.97\% at equal power and 6.98\% at the shared ceiling. From 1 to 3 nrad the cone's round-trip diffraction loss rises from 28.75 to 147.22 ppm. C5 moves from 8.15 to 11.24 ppm. The cone crosses the 340 W limit near 1.53 nrad and C5 near 3.59 nrad with the nominal recycling settings. The cone still wins the 10--30 Hz diagnostic. Lower circulating power reduces radiation-pressure noise there.
+
+\section{What could reverse the result?}
+\textbf{Surface correction.} Removing only the final quadratic end correction raises C5 demand at 3 nrad from 304.9 to 395.5 W. Only 0.860 MW remains within budget. The result depends on maintaining a precisely corrected operating surface.
+
+\textbf{Aperture and control.} The cone uses less reflecting area. Cropping the C5 prescription to the cone's 170 mm reflecting radius without redesign costs about 6.22\% diffraction per round trip even at 1 nrad. A new shape search would be necessary. At the native radii, C5's maximum sensed offset is 6.24 mm versus 1.41 mm for the cone at 3 nrad. This can couple angular fluctuations into length. A static power margin does not demonstrate angular control. There is no closed-loop angular, thermal-deformation or full acoustic-stability demonstration here.
+
+\textbf{Reconstruction.} The simulated cone is a reconstruction. The small equal-power difference cannot establish superiority over the published family. The same readout tuning budget leaves unequal historical search effort on shapes. A stronger test would use independent surfaces, several tilt axes, realistic mode generation, a power reserve and measured control spectra.
+
+\subsection{Checks and reproduction}
+The largest recorded vacuum-closure residual is $1.17\times10^{-14}$. Relative quantum power-spectrum replay error stays below $2.6\times10^{-13}$ and adjoint perturbation error below $3.8\times10^{-7}$. Up to 4.01\% of the squared pressure profile lies outside the finite expansion before a local coating correction. Numerical consistency does not quantify model uncertainty.
+
+Run \file{python reproduce.py --study beams}. The reference comparison and full spectra are in \file{results/comparison.csv} and \file{results/beam-spectra.csv}. See \file{beams/README.md} for the independent map rebuild, aperture test, calibration and candidate search.
+\begin{thebibliography}{9}\small
+\bibitem{asym} Poplavskiy et al., asymmetric cavities, \arx{2005.02033}.
+\bibitem{limits} V. Pierro et al., thermal-noise bounds, \arx{0707.0579}.
+\bibitem{cone} Bondarescu, Kogan and Chen, conical mirrors, \arx{0806.2254}.
+\bibitem{ring} Tao, Capocasa and Barsuglia, annular beams, \arx{2610.07965}.
+\bibitem{asharp} Sun et al., A$\sharp$ detector study, \arx{2608.11673}. Numerical reference from \href{https://dcc.ligo.org/LIGO-T2300041/public}{LIGO-T2300041-v2}.
+\bibitem{maps} LIGO Laboratory, \href{https://dcc.ligo.org/LIGO-T2200149/public}{T2200149-v1 mirror maps}.
+\end{thebibliography}
+\end{document}

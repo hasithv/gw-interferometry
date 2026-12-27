@@ -1,0 +1,228 @@
+\input{common}
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\shortname}{Zoo Broadband}
+\begin{document}
+\headline{How a broadband detector survives the loss of a mirror}{Optical equivalence, interference and a seven-mirror redesign}
+\begin{abstract}
+A small change to one coating nearly doubles the 30 Hz quantum noise of the nine-mirror interferometer drawn in the Detector Zoo study. We ask which properties of that mirror the rest of the detector actually senses. Five interventions restore the same mechanical resonance, yet their noise differs by a factor of 43. A different prescription matches the optical response, carrier overlap, arm balance and external phases. In simulation this recovers the strain amplitude to within 0.029\% across 30--5000 Hz after a change to 15\% reflectivity. By moving the detuning into the arms we can remove the mirror altogether with a 0.091\% maximum discrepancy. A separate seven-mirror design improves both geometric means in a specified closed-loop noise model. We distinguish these numerical results from experimental validation.
+\end{abstract}
+\section{The observation to explain}
+The Zoo study \cite{zoo} identified filter feedback and a weak optical spring. It published a large search solution and a simpler optical arrangement. They need different reference curves. We call the 48-mass Type 5 file \emph{original Zoo Broadband} (\file{sol00}) and our fitted nine-mirror, two-pump reconstruction of the simplified layout \emph{Zoo Broadband}. The latter is the starting point here. Its controlled comparison uses a single split pump and slightly lower operating power. All mirror counts refer to moving optics modeled in the decks. Relay optics, splitters and steering mirrors also cost hardware.
+
+\fig{.74}{layout}{Zoo Broadband, redrawn from the arrangement in Fig.~4(a) of \cite{zoo}. Two pumps enter the 4 km arms. M6 sits between their common optical port and the 3 km filter. Purple marks squeezed-light injection and the filter path. The readout mixes the outgoing field with a reference laser.}
+
+We quote one-sided strain amplitude spectral densities (ASDs) in units of $10^{-25}/\sqrt{\mathrm{Hz}}$ throughout. The reference has M6 power reflectivity $R_6=6.5695\%$. Raising it to 7\% changes the ASD at 30 Hz from 2.602 to 5.055. The largest traveling power changes by less than one watt out of 3.53 MW. Where does the noise come from?
+
+\section{One fluctuation reaches the readout twice}
+A fluctuation can reach the photodiodes directly. It also exerts a force, displacing the mirrors and generating a second optical signal. For one input quadrature, let $d$ be the field recorded with the mirrors clamped, $F$ the associated drive, $C$ the displacement response and $Z$ the mechanical impedance in force per displacement. If the optical field supplies a restoring force $-Kx$, then
+\begin{equation}
+ x=\frac{F}{Z+K},\qquad y=d+\underbrace{\frac{CF}{Z+K}}_{m}.
+\end{equation}
+Here all four optical quantities include the return through the filter. The matrix generalization replaces division with a linear solve. We compute $m$ by subtracting the clamped readout from the moving one with the \emph{same} incident fluctuation. Both use the magnitude of the moving detector's gravitational-wave response $H$ for calibration.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$R_6$ & Direct $d$ & Motion $m$ & $|d+m|$ & All quantum noise\\\midrule
+6.5695\% & $60.25+64.75i$ & $-61.00-64.57i$ & 0.772 & 2.602\\
+7\% & $62.06+66.82i$ & $-62.04-62.42i$ & 4.397 & 5.055\\
+15\% & $92.72+102.45i$ & $-65.92-38.37i$ & 69.453 & 69.509\\\bottomrule
+\end{tabular}
+\end{center}
+The numbers refer to the amplified quadrature of the 10 dB squeezed input at 30 Hz. At 7\% the real parts still cancel closely. The imaginary parts miss by 4.40. Adding the motion and direct fields coherently explains why the output can change so much while the carrier power hardly moves. Independent loss vacua and the orthogonal quadrature add in variance. Even perfect cancellation in this column would leave a floor.
+
+\section{What the arms present to M6}
+Use $z=s/(2\pi)$, so $z=if$ on the frequency axis and all pole coordinates have units of Hz. A round trip in an arm of length $L$ gives $e^{-2\tau z}$ with $\tau=2\pi L/c$. In the low-frequency reduction replace it by $(1-\tau z)/(1+\tau z)$. Let $v_j,u_j$ be the positive amplitude reflectivities of the inner and outer mirrors and $\epsilon_j=1-\ell_j$ the inner mirror's surviving power fraction. The round-trip geometric sum gives a ratio with numerator $v_j-\epsilon_j u_j e^{-2\tau z}$ and denominator $1-v_j u_j e^{-2\tau z}$. Removing a constant prefactor gives $(z+a_j)/(z+b_j)$, where
+\begin{align}
+ a_j&=\frac{v_j-\epsilon_j u_j}{\tau(v_j+\epsilon_j u_j)},&
+ b_j&=\frac{1-v_j u_j}{\tau(1+v_j u_j)},&
+ \gamma_j&=\frac{b_j-a_j}{2},&
+ \delta_j&=\frac{a_j+b_j}{2}.
+\end{align}
+The resonant carrier sets the round-trip phase to zero modulo $2\pi$. That assumption makes these coefficients real. Set the nearly equal loss widths to $\delta$ and write $q=z+\delta$. For BS1 power transmission $T$ and reflection $R$, eliminating the north return gives
+\begin{equation}
+ A=\frac{\gamma-q}{\gamma+q},\quad
+ \gamma=\frac{\gamma_X+R\gamma_Y}{T},\qquad b_{\rm mix}=\frac{R\gamma_Y}{\gamma_X}.
+\end{equation}
+Section~\ref{remove} gives the elimination with arbitrary phase. The width controls the timescale. The mixing ratio says how strongly each arm participates, information that the width alone discards.
+
+\subsection{The pole and the phase}
+Let $r=-\sqrt{R_6}\exp(2i\phi)$ be M6's arm-side amplitude reflection, with $\phi$ measured from $90^\circ$ in the deck. In the lossless M6 approximation the transmission is $i\sqrt{1-|r|^2}$. A unit incident wave has a prompt reflection $r^*$ and a field that crosses twice and returns after zero or more extra round trips. Summation gives
+\begin{align}
+ A_o &= r^*-\frac{(1-|r|^2)A}{1-rA}
+ =e^{-2i\nu}\frac{q-W^*}{q+W}
+ =e^{-2i\nu}\left(1-\frac{2\Gamma}{q+W}\right),\\
+ W&=\gamma\frac{1-r}{1+r}=\Gamma+i\Delta,\qquad \nu=\arg(1+r).
+\end{align}
+The constant in the last expression is the effective high-frequency reflection. The physical prompt reflection of M6 alone is $r^*$. For $\delta=0$, $|A_o|=1$ at every frequency. The resonance appears in the reflected phase and in the stored field. The latter decays as $e^{-2\pi(\delta+\Gamma)t}e^{-2\pi i\Delta t}$. Thus $\Gamma$ controls escape and the signed resonance is at $f=-\Delta$ in this convention. Here $\gamma=281.030$ Hz and $W=(472.759+24.656i)$ Hz. Neglecting loss, the field lifetime falls from 566 to 337 microseconds. The returned light changes the interference at the exit.
+
+\subsection{The force and the signal}
+Write the optical response to an incident sideband $v$ and differential displacement $x$ as
+\begin{equation}
+ \begin{pmatrix}u\\F_o\end{pmatrix}
+ =\begin{pmatrix} A_o & a_o\\ L_o&-K_o\end{pmatrix}
+ \begin{pmatrix}v\\x\end{pmatrix}.
+\end{equation}
+For the chosen field normalization let $k$ be the carrier wavenumber, $\alpha$ the X carrier phase and $J$ the pressure coupling. Each path that crosses the boundary once contributes
+\begin{align}
+ D&=\frac{\sqrt{J\Gamma/(kc)}}{q+W},&
+ L_o&=-i e^{-i(\alpha+\nu)}D,& a_o&=-kc\,e^{i(\alpha-\nu)}D.
+\end{align}
+For example the arm buildup $1/(q+\gamma)$ multiplies $1/(1-rA)$, leaving $1/[(1+r)(q+W)]$. Including the crossing transmission gives the phase $\nu$ and the normalization $\sqrt{\Gamma}$ since $\Gamma=\gamma(1-|r|^2)/|1+r|^2$. The two pressure sidebands produce
+\begin{equation}
+ K_o=\frac{iJ}{2}\left(\frac{1}{q+W}-\frac{1}{q+W^*}\right)
+ =\frac{J\Delta}{(q+\Gamma)^2+\Delta^2}.
+\end{equation}
+For a return $v=v_{\rm in}+B u$, the displacement response is divided by $1-BA_o$ and the effective stiffness is $K_o-L_o B a_o/(1-BA_o)$ in scalar notation. The physical force includes both sidebands. This is why a pole of the loaded mechanical system alone cannot determine the direct path or the strength of the motion signal.
+
+\section{A predictive repair}
+Given a new coating $R_6'$ choose the phase branch near the reference and solve
+\begin{align}
+ \sin(2\phi')&=\frac{\Delta}{\Gamma}\frac{1-R_6'}{2\sqrt{R_6'}},&
+ \gamma'&=\Gamma\frac{|1+r'|^2}{1-R_6'},&
+ r'&=\frac{\gamma'-W}{\gamma'+W}.
+\end{align}
+This follows by separating the real and imaginary parts of $W$. A right-hand side outside $[-1,1]$ rules out this repair. Keep the Y arm fixed. Holding $b_{\rm mix}$ fixed gives $\gamma_X'=\gamma'T'/(1+b_{\rm mix})$. Substituting $R'=\epsilon_{\rm BS}-T'$ then gives
+\begin{equation}
+ T'=\frac{\epsilon_{\rm BS}T\gamma}{T\gamma+R\gamma'} .
+\end{equation}
+Solve the inner-mirror width equation for M2. In the 15\% example BS1 transmits 6.39736\%, M2 transmits 0.23531\% and the M6 deck phase becomes $91.64044^\circ$.
+
+The return wave crosses the boundary twice and acquires $-2\Delta\nu$. Add $\sqrt{2}\,\Delta\nu$ to the BS2 deck angle. The squeeze and readout paths each cross once. With $o=\Delta\nu+\Delta\alpha$, add $o/2$ to M8 and $-o/2$ to M7 and M9. These signs follow the propagation directions in this layout. Finally scale both pump powers by $J_{\rm old}/J_{\rm trial}$. In \file{study.py}, $J=kc\,g^2/\gamma$ where $g$ is a carrier overlap. For inner transmissions $T_j$, complex circulating fields $U_j$ and normalized inverse mass weights $w_i=\mu/m_i$, $\mu^{-1}=\sum_{i=1}^4 m_i^{-1}$,
+\begin{equation}
+ g=\frac{1}{\pi L}\sum_{j=X,Y}
+ \frac{p_j\sqrt{T_j/T}\,|U_j|}{1+v_j}
+ \left[w_{{\rm outer},j}+(1-T_j/4)w_{{\rm inner},j}\right],
+ \quad(p_X,p_Y)=(1,\sqrt R).
+\end{equation}
+This keeps the reduced pressure strength fixed. It assumes similar arm losses and unchanged masses. Matching a pole cannot recreate an independently injected loss field.
+
+\begin{table}[!htb]\centering\small
+\caption{Tests at 15\% M6 reflectivity. The five two-component repairs recover the complex free-plant pole $z=-5.49793+23.94172i$ Hz. These are diagnostic edits with no power cap. The last column is the largest absolute fractional ASD error across 2401 logarithmic points, expressed in percent.}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Settings or invariant & Ring (Hz) & ASD at 30 Hz & Max. error (\%)\\\midrule
+Reference (6.5695\%) &23.942&2.602&0\\
+Coating alone&20.481&69.509&2571\\\midrule
+M6 phase and BS1 transmission&23.942&3.273&25.77\\
+BS1 transmission and BS2 phase&23.942&26.067&902\\
+M6 phase and M2 transmission&23.942&92.539&3456\\
+M6 and BS2 phases&23.942&115.076&7709\\
+M6 and M8 phases&23.942&139.492&9764\\\midrule
+$W$ alone&24.123&3.655&40.44\\
+$W,J$&24.145&3.863&48.45\\
+$W,J$ and phases&23.942&2.628&1.00\\
+Add arm mixing&23.942&2.603&0.02882\\
+Pole with mixing, phases and $J$&23.942&2.603&0.02818\\\bottomrule
+\end{tabular}
+\end{table}
+A fair control gives the mechanical fit the same auxiliary freedoms. Starting from the original deck, continue the pole solution in ten steps while independently restoring the mixing, carrier overlap and phases. This finds $W=472.75845+24.65545i$ Hz. Both methods work. The value of $W$ is a constructive relation between physical settings. These tests establish neither uniqueness nor a new type of optical spring.
+
+\fig{.97}{repairs}{The repaired and starting spectra nearly coincide. Lower panels show $100(Q'/Q-1)$ using strain ASD $Q$. The maximum errors in complex signal $|H'/H-1|$ are 0.0120\% and 0.0143\%, respectively.}
+
+\fig{.95}{coatings}{A paired sweep over 72 coatings. At 31.7\% the uncorrected and repaired ASDs are 176.919 and 2.605. At 88\% they are 900.526 and 2.653. At 99.9\% even the repaired ASD is 6.707. Loss and propagation omitted by the reduction matter in the extreme limit.}
+
+The one-coordinate prediction uses the full optical network, projects the mechanics onto differential arm motion and evaluates the resulting Schur complement before checking the full response. It predicts 2.60348 for the joint repair and 69.524 for the bare edit. The delayed model gives 2.60307 and 69.509. The run records settings and predictions before scoring. These are retrospective reproductions of known cases.
+
+Require both the largest ASD error and the largest complex signal error to be below 1\%. Of 72 coating repairs, 56 pass. Of 25 phase repairs, 23 pass. We also varied the parent detector's tuning eight ways and applied five coatings to each. All 40 repairs pass relative to their own parent. At 31.7\% omitting any one of seven optical corrections fails this test. These rates depend on the sampled settings and tolerance.
+
+\section{How to remove M6}\label{remove}
+Setting $r=0$ would force $W=\gamma$ real in the resonant-arm family. Instead put a residual phase in the arm returns. Use the lossless splitter $R=1-T$, reflected phases $\chi=\sqrt 2\,\phi_{\rm BS1}=2\phi_5$, $\varphi=2\phi_2=2\phi_4$, $\theta=\chi+\varphi$, $E=e^{i\theta}$ and $t=\tan(\theta/2)$. Set each residual arm detuning to $\gamma_j t$. Then
+\begin{equation}
+ X_j=E\frac{q+i\gamma_j t-\gamma_j}{q+i\gamma_j t+\gamma_j}
+     =\frac{Eq-c_j}{q+c_j},\qquad c_j=\gamma_j(1+it).
+\end{equation}
+At $q=0$ both rotated returns equal $-1$. To see the feedback explicitly, take $r_b=\sqrt R e^{i\chi}$, $s_b=i\sqrt T$, $m=e^{i\chi}$, $X=e^{-i\chi}X_X$, $Y=e^{-i\chi}X_Y$. The direct returns from X and M5 plus the repeated north-arm visits sum to
+\begin{align}
+ A'&=s_b^2X+(r_b^*)^2m+
+ \frac{s_b^2(r_b X+r_b^*m)^2Y}{1-(r_b^2X+s_b^2m)Y}\\
+ &=e^{-i\chi}\frac{R-TX_X-X_XX_Y}{1+TX_Y-RX_XX_Y}.
+\end{align}
+Multiply through by $(q+c_X)(q+c_Y)$. Both polynomials contain $q(1+E)$. The two factors left are $(R-E)q+c_X+Rc_Y$ and $(1-RE)q+c_X+Rc_Y$. Hence
+\begin{equation}
+ A'=A'_\infty\frac{q-W'^*}{q+W'},\quad
+ W'=\frac{(\gamma_X+R\gamma_Y)(1+t^2)}{T-i(1+R)t},\quad
+ A'_\infty=-e^{-i\chi}\frac{1+i\kappa}{1-i\kappa},\quad \kappa=\frac{(2-T)t}{T}.
+\end{equation}
+For $t=\chi=0$ we recover the earlier bare-arm response. To match the old M6 module, put $\kappa=\Delta/\Gamma$. Equating the two asymptotic phases, detuning ratios and widths yields
+\begin{align}
+ \chi&=\pi+2\arctan\kappa+2\nu\pmod{2\pi},&
+ t&=\kappa T/(2-T),\\
+ (\gamma_X+R\gamma_Y)(1+t^2)&=T(1+\kappa^2)\Gamma. &&
+\end{align}
+The final line is a scalar equation for $T$. For each trial keep M4, set the X and Y circulating power ratio to its original value, and solve the dark-port carrier constraint for M2. In particular, if the fields at the inner mirrors from their two sides are $a_j,b_j$, the circulating fields are proportional to $(a_j-v_j b_j)/(i\sqrt{T_j})$. Equate their squared ratio to the prescribed power ratio and set the end phases to close each round trip. We obtain $T=0.02931942$, $T_2=0.00244010$ and $\theta=0.088916^\circ$. Repeated passes make this small residual sufficient.
+
+Single crossings still rotate the external quadratures. In the deck convention rotate both the squeeze and local oscillator by
+\[
+ -(\varphi+\arctan\kappa-\theta/2-\alpha'-\pi/2+\nu+\alpha)=-88.93489^\circ .
+\]
+Without this step the ASD is 30.883. With it the ASD is 2.534, a misleading apparent improvement. Restore the original complex readout carrier relative to the local oscillator and hold the Y field fixed by solving the two-by-two linear map from pump amplitudes to those fields. This yields 2.600 and the right panel of Fig.~\ref{fig:repairs}. M7--M9, both routing splitters and the eight remaining masses stay fixed. The uncorrected deletion gives 28.539.
+
+\section{Transfer to the original search file}
+The larger network has two short-path reflectors at the corresponding port. Neglecting delay and loss, their signed effective amplitude is $(u-v)/(1-uv)$. The same inverse now fixes a pair of mirror settings. The original 30 Hz ASD is 2.691. A change of the relevant splitter to 3\% gives 51.703 alone and 2.690 after matching. At 70\% the repaired worst-band error reaches 8.26\%. Removing the pair, matching the carrier and rephasing the downstream paths gives 0.142\% error versus 3081\% for the unmatched cut.
+
+There is a distinct delay diagnostic. For short stubs $\ell$ and separation $d$, the first-order excess length is read from
+$L_{\rm eff}=2\ell(1-r)/[T(1+r)]+d(1+v)/(1-v)$.
+At 45\% with the reflector moved, $-2\pi f\,\Delta L_{\rm eff}/c$ predicts $-5.694$ mrad at 5 kHz. We find $-5.666$ mrad. Trimming all four stubs reduces the measured phase to $-0.0094$ mrad while the ASD error remains 1.79\%. Matching signal delay does not repair lost noise cancellation.
+
+\section{A separate seven-mirror design}
+\fig{.60}{seven}{P7b uses one split arm pump, an independent readout reference (LO), and two filter mirrors. The seven labeled moving mirrors are M1--M5, M7 and M8. The arrows at the routing optics denote the direction of the idealized ports.}
+The eight-mirror construction is an equivalence test. For P7b we also dispense with M9 and its auxiliary splitters, redesign the filter and optimize a new operating point. Write $A,B$ here for the magnitudes of the two readout sideband coefficients, $R_s$ for the squeeze variance ratio and $\psi$ for the ideal angle. Expanding the two squared quadrature magnitudes gives
+\begin{equation}
+ Q^2=V+\frac{(A+B)^2}{R_s}+R_s(A-B)^2+
+ 4AB(R_s-R_s^{-1})\sin^2(\psi-\psi_0).
+\end{equation}
+All terms include signal calibration, and $V$ sums independent vacuum powers. This identity separates an irreducible imbalance from an angle we can adjust. We search over optical settings and a common angle $\psi_0$ with a differential coordinate for each arm and motion of M5. A bounded local search from P7 penalizes excess noise relative to the controlled reference and violations of the resource ceilings. We check the final deck with every modeled mass moving. Near 42.9 Hz its free ASD is 46.3\% below the two-pump reference.
+
+\begin{table}[!htb]\centering\small
+\caption{Controlled comparison over 301 logarithmic samples. $Q$ and total are geometric mean ASDs. Peak is the largest traveling power. Source is the summed modeled laser input. Energy is $\sum_i P_i L_i/c$ over directed paths.}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Detector & Masses & Peak (MW) & Source (W) & Energy (J) & $Q$ & Total\\\midrule
+Zoo Voyager &7&3.486&183.01&186.0&6.482&6.906\\
+Original Zoo, controlled &48&3.483&80.80&183.7&5.855&6.638\\
+Zoo Broadband, split &9&3.490&69.42&177.7&5.692&8.300\\
+P7b &7&3.466&69.83&185.0&5.163&6.044\\\bottomrule
+\end{tabular}
+\end{table}
+
+\fig{.95}{controlled}{The same 30--5000 Hz band with feedback. The quantum curves nearly meet at 30 Hz. The combined ASDs there are 53.36 for the split nine-mirror design and 9.03 for P7b.}
+The largest change at 30 Hz is the modeled laser amplitude contribution, which falls from 52.50 to 0.07. The sensor contribution remains near 8.09. Both designs use a split pump here. The comparison cannot assign the gain to a change of source count alone. The arm powers help explain the result. For common fractional power noise $\epsilon$ well above the suspension resonances, each mirror receives a fluctuating force of order $2\epsilon P/c$. The leading differential length is
+\[
+ \delta L_X-\delta L_Y\simeq-\frac{2\epsilon}{c(2\pi f)^2}(\mathcal P_X-\mathcal P_Y),\qquad
+ \mathcal P_j=P_j(1/m_{j1}+1/m_{j2}).
+\]
+Here $\mathcal P_j$ denotes power weighted by inverse mass. P7b has 3.466 MW in each arm and equal arm masses. The split reference has 3.168 and 3.490 MW. Equalizing the mechanical response suppresses common laser noise while the oppositely signed strain signals add. The full calculation retains storage times and prompt leakage.
+
+The controlled \file{Z} variant switches off two disconnected lasers in the search deck. Voyager is the Zoo baseline, not a prediction for a commissioned observatory.
+
+We cap traveling power at 3.49 MW, power on the lower-power side of each optic at 1995 W, source power at 190 W, diode power at 20 mW, individual mass at 200 kg and stored energy at 190 J. These shared ceilings allow different total masses and stored energies. The original two-pump free calculation exceeds the first two ceilings and is excluded from the controlled table.
+
+\subsection{What the control check establishes}
+We use local velocity damping with third-order roll-off and delayed readout feedback. Arm and auxiliary suspension frequencies are 0.95 and 4.5 Hz. Loss angles are $10^{-10}$ and $10^{-8}$ at 10 and 300 K. The local sensor floor is $3\times10^{-16}$ m/$\sqrt{\mathrm{Hz}}$, actuator noise $10^{-16}$ N/$\sqrt{\mathrm{Hz}}$ and diode efficiency 99\%. The combined model includes laser amplitude and frequency noise, suspension and approximate coating thermal terms, sensor noise and back action, actuators, detection loss, reference noise and split-path fluctuations. It omits a site-specific seismic budget, angular dynamics, lock acquisition and realistic thermal distortions.
+
+A rational delay approximation gives no right-half-plane poles for the seven nominal settings tested here. We refine the leading roots with exact delays and compare with adaptive winding through 200 kHz. P7b's leading root is $-0.02512+0.97151i$ Hz. These are nominal linear checks with a viscous stability approximation to structural loss. They give no robust-stability guarantee. The free-mass spectra earlier make no stability claim.
+
+\subsection{Controls on the interpretation}
+The main table reconstructs the science channel by subtracting the predicted response to the recorded feedback commands. The subtraction uses the nominal plant and exact calibration. The controller still acts on the mirrors. Removing that subtraction raises the combined score of the original search layout from 6.638 to 9.137. Mixing the two actuation channels by $10^{-4}$ while keeping the original calibration raises the P7b score to 6.623. We have checked the nominal poles only.
+
+The original source convention multiplies coherent fractional field modulation by the square root of each source power in watts. A common fractional modulation at the same 1 W normalization changes the comparison. We also evaluated three other stored decks. N7M and Fast7 are alternative seven-mirror tunings. The retuned nine-mirror design matches the N7M arm powers and M5 mass.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Design & Quantum & Combined & Common fractional & No laser terms\\\midrule
+Split reference &5.692&8.300&6.671&6.459\\
+P7b &5.163&6.044&6.044&6.044\\
+N7M &5.191&5.961&5.961&5.961\\
+Fast7 &5.195&5.952&5.952&5.952\\
+Retuned nine &5.200&5.965&5.965&5.964\\\bottomrule
+\end{tabular}
+\end{center}
+P7b leads on quantum noise among these cases. Fast7 has the lowest combined mean. Retuning nine mirrors almost reproduces N7M. This supports simplification at comparable performance and leaves the best possible topology open.
+
+\section{Reproduction and interpretation}
+Run \file{python reproduce.py --study broadband} at repository root. Add \file{--kat} for independent FINESSE 2 free spectra. Files \file{free.csv}, \file{predictions.csv}, \file{transfer.csv} and \file{controlled.csv} in \file{replay/} give the interventions, predictions, transfer and stability checks. The reduction uses familiar optical scaling and quantum correlations \cite{scale,review}. The specific inverse settings and their failure tests are the contribution of this numerical case study.
+\begin{thebibliography}{9}\small
+\bibitem{zoo} M. Krenn, Y. Drori and R. X. Adhikari, \href{https://doi.org/10.1103/PhysRevX.15.021012}{Phys. Rev. X \textbf{15}, 021012 (2025)}. \href{https://github.com/artificial-scientist-lab/GWDetectorZoo}{Detector Zoo files}.
+\bibitem{scale} A. Buonanno and Y. Chen, \href{https://arxiv.org/abs/gr-qc/0208048}{Scaling law in signal recycled laser-interferometer gravitational-wave detectors} (2003).
+\bibitem{review} S. Danilishin and F. Khalili, \href{https://arxiv.org/abs/1203.1706}{Quantum measurement theory in gravitational-wave detectors} (2012).
+\end{thebibliography}
+\end{document}

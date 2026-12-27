@@ -1,0 +1,25 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.9in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,caption,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{183957}
+\definecolor{sea}{HTML}{006F68}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Gravitational-wave interferometry}
+\fancyhead[R]{\small\sffamily\color{sea}\shortname}
+\fancyfoot[R]{\sffamily\small\thepage}
+\fancyfoot[L]{\footnotesize\href{https://github.com/hasithv/gw-interferometry}{github.com/hasithv/gw-interferometry}}
+\captionsetup{font=small,labelfont={bf,color=ink},margin=5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\textfloatsep}{12pt}\setlength{\intextsep}{10pt}
+\renewcommand{\arraystretch}{1.13}
+\renewcommand{\topfraction}{.90}\renewcommand{\bottomfraction}{.84}
+\renewcommand{\textfraction}{.08}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newcommand{\headline}[2]{{\sffamily\bfseries\color{ink}\LARGE #1\par}
+\vspace{3pt}{\sffamily\color{sea}#2\par}\vspace{5pt}}
+\newcommand{\fig}[3]{\begin{figure}[!htb]\centering\includegraphics[width=#1\linewidth]{figures/#2.png}\caption{#3}\label{fig:#2}\end{figure}}
+\newcommand{\unit}{\,\mathrm{Hz}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}

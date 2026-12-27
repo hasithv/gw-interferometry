@@ -1,0 +1,62 @@
+l L1 34.65 0 26 nL1
+l L2 35.63 0 206.919275728286 nL2
+l L3 0.009698694196314082 0 -89.1828291328437 nL3
+sq SQZ1 0 10.0 26.902886823343344 nSQ
+bs1 BS1 .04848 5e-6 0 45 west north east south
+bs1 BS2 .000015 5e-6 50.55109610218105 45 in2 out2 v2a v2b
+bs1 BS4 .000015 5e-6 50.188818109085595 45 in4 out4 v4a v4b
+bs1 BS3 .5 5e-6 0 -45 readout ToPD1 ToPD2 lo
+dbs FI1 a b c d
+dbs FI2 e g o vacant
+s inX 1 nL1 m1a
+s inY 1 nL2 m3a
+s X 4000 m1b m2b
+s Y 4000 m3b m4b
+s x 1 m2a west
+s y 1 m4a north
+s end 1 m5a south
+s r6 1 m6a east
+s f6 1 m6b a
+s sqfeed 1 nSQ d
+s s8 1 m8a b
+s filter 3000.0 m8b m7b
+s s7 1 m7a in4
+s s9 1 m9b out4
+s out9 1 m9a e
+s forward 1 c in2
+s up 1 out2 g
+s sense 1 o readout
+s ref 1 nL3 lo
+s stoPD1 1 ToPD1 AtPD1
+s stoPD2 1 ToPD2 AtPD2
+pd1 poutf1 $fs AtPD1
+pd1 poutf2 $fs AtPD2
+qhd nodeFinalDet 180 AtPD1 AtPD2
+pd0 poutdc1 AtPD1
+pd0 poutdc2 AtPD2
+fsig sig X phase 1 0 1
+fsig sigY Y phase 1 180 1
+fsig sigF filter phase 1 180 1
+phase 2
+maxtem off
+yaxis lin re:im
+m1 M1 1.5e-05 5e-6 0 m1a m1b
+attr M1 mass 199
+m1 M2 0.002392 5e-6 0.0 m2a m2b
+attr M2 mass 146
+m1 M3 1.5e-05 5e-6 0 m3a m3b
+attr M3 mass 193
+m1 M4 0.002282 5e-6 0 m4a m4b
+attr M4 mass 192
+m1 M5 1.5e-05 5e-6 0 m5a m5b
+attr M5 mass 1
+m1 M6 0.9343 5e-6 92.72726477580507 m6a m6b
+attr M6 mass 39
+m1 M7 0.027892688143501165 5e-6 0 m7a m7b
+attr M7 mass 56
+m1 M8 0.0007511378522402721 5e-6 -0.007708440363609698 m8a m8b
+attr M8 mass 43
+m1 M9 0.6287 5e-6 358 m9a m9b
+attr M9 mass 33
+xaxis sig f log 30 5000 300
+gnuterm no

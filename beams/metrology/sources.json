@@ -1,0 +1,30 @@
+{
+  "ITM07": {
+    "url": "https://dcc.ligo.org/public/0182/T2200149/001/ITM07.h5",
+    "sha256": "b96c3ff8ee40d6029492e19ec79b2cdc61c5233b01257c5b36d83d6b4c1d3a48",
+    "rows": 799,
+    "cols": 800,
+    "fill_pct": 0.0
+  },
+  "ETM13": {
+    "url": "https://dcc.ligo.org/public/0182/T2200149/001/ETM13.h5",
+    "sha256": "3c451ab2434dda35d7fdc3466c3af7ac283ec6e57981ed30cb34f06a667ebc0c",
+    "rows": 800,
+    "cols": 799,
+    "fill_pct": 0.0
+  },
+  "ITM08": {
+    "url": "https://dcc.ligo.org/public/0182/T2200149/001/ITM08.h5",
+    "sha256": "a74bbc6d25f95993eb3f014e76c806fa2af73732c399790d9e3f5d4a7484ed3a",
+    "rows": 799,
+    "cols": 799,
+    "fill_pct": 0.0
+  },
+  "ETM15": {
+    "url": "https://dcc.ligo.org/public/0182/T2200149/001/ETM15.h5",
+    "sha256": "8096c5714ed09231eb8c35e24f326cbdbcde1d33d90472ce57f91494e6d0be3c",
+    "rows": 800,
+    "cols": 799,
+    "fill_pct": 0.0
+  }
+}
