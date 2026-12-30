@@ -8,6 +8,8 @@
 \begin{abstract}
 A small change to one coating nearly doubles the 30 Hz quantum noise of the nine-mirror interferometer drawn in the Detector Zoo study. We ask which properties of that mirror the rest of the detector actually senses. Five interventions restore the same mechanical resonance, yet their noise differs by a factor of 43. A different prescription matches the optical response, carrier overlap, arm balance and external phases. In simulation this recovers the strain amplitude to within 0.029\% across 30--5000 Hz after a change to 15\% reflectivity. By moving the detuning into the arms we can remove the mirror altogether with a 0.091\% maximum discrepancy. A separate seven-mirror design improves both geometric means in a specified closed-loop noise model. We distinguish these numerical results from experimental validation.
 \end{abstract}
+\textbf{Reading guide.} The \href{https://hasithv.github.io/posts/gw-detector-broadband/}{companion post} starts with a dark port. Here we follow one fluctuation through that port, calculate a repair from the original optics, then test the repair with every mirror moving. For the calculation alone, start at Section~\ref{recipe}. All numerical claims concern simulated designs.
+
 \section{The observation to explain}
 The Zoo study \cite{zoo} identified filter feedback and a weak optical spring. It published a large search solution and a simpler optical arrangement. They need different reference curves. We call the 48-mass Type 5 file \emph{original Zoo Broadband} (\file{sol00}) and our fitted nine-mirror, two-pump reconstruction of the simplified layout \emph{Zoo Broadband}. The latter is the starting point here. Its controlled comparison uses a single split pump and slightly lower operating power. All mirror counts refer to moving optics modeled in the decks. Relay optics, splitters and steering mirrors also cost hardware.
 
@@ -15,10 +17,18 @@ The Zoo study \cite{zoo} identified filter feedback and a weak optical spring. I
 
 We quote one-sided strain amplitude spectral densities (ASDs) in units of $10^{-25}/\sqrt{\mathrm{Hz}}$ throughout. The reference has M6 power reflectivity $R_6=6.5695\%$. Raising it to 7\% changes the ASD at 30 Hz from 2.602 to 5.055. The largest traveling power changes by less than one watt out of 3.53 MW. Where does the noise come from?
 
-\section{One fluctuation reaches the readout twice}
-A fluctuation can reach the photodiodes directly. It also exerts a force, displacing the mirrors and generating a second optical signal. For one input quadrature, let $d$ be the field recorded with the mirrors clamped, $F$ the associated drive, $C$ the displacement response and $Z$ the mechanical impedance in force per displacement. If the optical field supplies a restoring force $-Kx$, then
+\paragraph{What the photodiodes measure.}
+Write the difference signal as $y=Hh+\sum_j y_j n_j$. Here $h$ is strain, $H$ is the complex response per unit strain, and the $n_j$ are independent inputs normalized to unit one-sided spectral density. The weights of the squeezed and amplified quadratures are included in $y_j$. Then
 \begin{equation}
- x=\frac{F}{Z+K},\qquad y=d+\underbrace{\frac{CF}{Z+K}}_{m}.
+ Q(f)=\sqrt{S_h(f)}=\frac{\sqrt{\sum_j |y_j(f)|^2}}{|H(f)|}.
+ \label{calib}
+\end{equation}
+A dark carrier can coexist with a strong response to differential arm motion. A small $Q$ requires that the detector retain its signal response while suppressing noise. We therefore check both $Q$ and the complex $H$ after each change.
+
+\section{One fluctuation reaches the readout twice}
+A fluctuation can reach the photodiodes directly. It also exerts a force, displacing the mirrors and generating a second optical signal. For one input quadrature, let $d$ be the field recorded with the mirrors clamped, $F$ the associated drive, $C$ the displacement response and $Z$ the dynamic stiffness (force per displacement). If the optical field supplies a restoring force $-Kx$, then
+\begin{equation}
+ Zx=F-Kx,\qquad x=\frac{F}{Z+K},\qquad y_j=d+\underbrace{\frac{CF}{Z+K}}_{m}.
 \end{equation}
 Here all four optical quantities include the return through the filter. The matrix generalization replaces division with a linear solve. We compute $m$ by subtracting the clamped readout from the moving one with the \emph{same} incident fluctuation. Both use the magnitude of the moving detector's gravitational-wave response $H$ for calibration.
 
@@ -32,7 +42,19 @@ $R_6$ & Direct $d$ & Motion $m$ & $|d+m|$ & All quantum noise\\\midrule
 \end{center}
 The numbers refer to the amplified quadrature of the 10 dB squeezed input at 30 Hz. At 7\% the real parts still cancel closely. The imaginary parts miss by 4.40. Adding the motion and direct fields coherently explains why the output can change so much while the carrier power hardly moves. Independent loss vacua and the orthogonal quadrature add in variance. Even perfect cancellation in this column would leave a floor.
 
+\fig{.80}{cancellation}{At 30 Hz both designs still cancel most of one input fluctuation. Rotate the two complex numbers in each column together so $d$ points right. The lower panels show the gap after adding the arrows head to tail at $30\times$ magnification. Values use the calibration in Eq.~\eqref{calib}.}
+
+For magnitudes $D_0=|d|$, $M_0=|m|$ and angular error $\epsilon=\pi-|\arg(m/d)|$, the cosine rule gives
+\begin{equation}
+ |d+m|^2=(D_0-M_0)^2+4D_0M_0\sin^2(\epsilon/2).
+\end{equation}
+The angle in Fig.~\ref{fig:cancellation} shifts from $179.57^\circ$ to $178.06^\circ$. The amplitude mismatch grows from 0.383 to 3.186. At 7\% the phase term contributes another 3.031 in quadrature. Their sum in quadrature is 4.397. The residual thus grows $5.69\times$ while the total grows $1.94\times$. Which mirror settings fix the lengths and angles of these arrows?
+
 \section{What the arms present to M6}
+\fig{.83}{reduction}{The arms as viewed from M6. Keep the differential displacement $x=\delta L_X-\delta L_Y$. The return coefficient $A(f)$ describes this port with motion suppressed. This approximation removes common motion and the other mechanical coordinates from the derivation.}
+
+In Fig.~\ref{fig:reduction}, for an incident amplitude $E$ at this port, let the field that returns be $AE$. Distinct visits to an arm have different phases. Inside arm $j$, each extra round trip multiplies the field by $v_j u_j$ times a propagation phase. Adding these amplitudes gives a geometric series. We retain the resulting frequency dependence before coupling the two arms.
+
 Use $z=s/(2\pi)$, so $z=if$ on the frequency axis and all pole coordinates have units of Hz. A round trip in an arm of length $L$ gives $e^{-2\tau z}$ with $\tau=2\pi L/c$. In the low-frequency reduction replace it by $(1-\tau z)/(1+\tau z)$. Let $v_j,u_j$ be the positive amplitude reflectivities of the inner and outer mirrors and $\epsilon_j=1-\ell_j$ the inner mirror's surviving power fraction. The round-trip geometric sum gives a ratio with numerator $v_j-\epsilon_j u_j e^{-2\tau z}$ and denominator $1-v_j u_j e^{-2\tau z}$. Removing a constant prefactor gives $(z+a_j)/(z+b_j)$, where
 \begin{align}
  a_j&=\frac{v_j-\epsilon_j u_j}{\tau(v_j+\epsilon_j u_j)},&
@@ -55,7 +77,15 @@ Let $r=-\sqrt{R_6}\exp(2i\phi)$ be M6's arm-side amplitude reflection, with $\ph
  =e^{-2i\nu}\left(1-\frac{2\Gamma}{q+W}\right),\\
  W&=\gamma\frac{1-r}{1+r}=\Gamma+i\Delta,\qquad \nu=\arg(1+r).
 \end{align}
+\fig{.57}{visits}{Unfolded visits to the arms. The first transmitted field is $E_0=t v$, where $v$ arrives from the filter. Summing fields incident on the arms gives $E_0/(1-rA)$. Multiplying by $tA$ accounts for the trip back out. The prompt wave $r^* v$ must still be added.}
+
+The series in Fig.~\ref{fig:visits} simplifies because $1-rA=(1+r)(q+W)/(q+\gamma)$. The numerator matters just as much. It cancels the frequency dependence of the reflected power in the lossless limit.
+
 The constant in the last expression is the effective high-frequency reflection. The physical prompt reflection of M6 alone is $r^*$. For $\delta=0$, $|A_o|=1$ at every frequency. The resonance appears in the reflected phase and in the stored field. The latter decays as $e^{-2\pi(\delta+\Gamma)t}e^{-2\pi i\Delta t}$. Thus $\Gamma$ controls escape and the signed resonance is at $f=-\Delta$ in this convention. Here $\gamma=281.030$ Hz and $W=(472.759+24.656i)$ Hz. Neglecting loss, the field lifetime falls from 566 to 337 microseconds. The returned light changes the interference at the exit.
+
+\fig{.82}{storage}{The left panel plots the stored power relative to its maximum, $\Gamma^2/[\Gamma^2+(f+\Delta)^2]$ at $\delta=0$. The right panel gives the field remaining after switching off the drive. The horizontal guide is $1/e$ of the initial amplitude.}
+
+In Fig.~\ref{fig:storage} the positive number $\Gamma$ is a half-width in Hz. The optical center $-\Delta$ is a signed frequency offset from the carrier. The mechanical ringing near 24 Hz below is a root of the coupled equations of motion, a separate quantity.
 
 \subsection{The force and the signal}
 Write the optical response to an incident sideband $v$ and differential displacement $x$ as
@@ -74,9 +104,86 @@ For example the arm buildup $1/(q+\gamma)$ multiplies $1/(1-rA)$, leaving $1/[(1
  K_o=\frac{iJ}{2}\left(\frac{1}{q+W}-\frac{1}{q+W^*}\right)
  =\frac{J\Delta}{(q+\Gamma)^2+\Delta^2}.
 \end{equation}
-For a return $v=v_{\rm in}+B u$, the displacement response is divided by $1-BA_o$ and the effective stiffness is $K_o-L_o B a_o/(1-BA_o)$ in scalar notation. The physical force includes both sidebands. This is why a pole of the loaded mechanical system alone cannot determine the direct path or the strength of the motion signal.
+\subsection{How the filter changes what reaches the readout}
+At the module boundary $u=A_o v+a_o x$ and $F_o=L_o v-K_o x$. With an imposed $v$, $Zx=F_o$ gives $x=L_o v/(Z+K_o)$. Here $Z=-\mu(2\pi f)^2$ for free differential motion. Reconnecting the filter makes $v$ itself depend on $u$. To track one external input $n$ write
+\begin{equation}
+ v=I n+B u,\qquad y=Y n+O u .
+ \label{ports}
+\end{equation}
+$I$ routes the input to M6, $B$ returns light to it, $O$ routes the outgoing field to the readout and $Y$ is the path bypassing M6. Substitute for $u$ to obtain
+\[
+ v=\frac{I n+B a_o x}{1-BA_o},\qquad
+ u=\frac{A_o I n+a_o x}{1-BA_o}.
+\]
+Each extra visit adds a factor $BA_o$, just as each earlier visit to the arms added $rA$. With $D_B=1-BA_o$ this gives the full coefficients in scalar notation,
+\begin{align}
+ d&=Y+O A_o I/D_B,& C&=O a_o/D_B,\\
+ F&=L_o I/D_B,& K&=K_o-L_o B a_o/D_B.
+ \label{feedback}
+\end{align}
+In particular, even the stiffness depends on the returning field. Its pole cannot fix $Y$ or the strength of the readout. The scalar equations show the path logic. For an actual force, stack the upper and conjugate lower sidebands, make $A_o,B$ diagonal optical matrices, $L_o$ a row and $a_o$ a column, and read division as application of $D_B^{-1}$ to the optical vector. For example $K=K_o-L_o D_B^{-1} B a_o$. The full calculation also solves all displacements and includes independent inputs through lossy ports.
 
-\section{A predictive repair}
+\paragraph{Computing the return $B(f)$ from the layout.}
+Follow the upper sideband with stationary filter mirrors. Define $p=e^{-2\pi i f(1\,\mathrm m)/c}$, $D_f=e^{-2\pi i f(3000\,\mathrm m)/c}$ and $\lambda_b=p^2 r_{\rm BS4}$. Use the first-side deck reflection $r_j=\sqrt{1-T_j-\ell_j}\,e^{2i\phi_j}$, its conjugate from the opposite side and $t_j=i\sqrt{T_j}$. For splitters the phase exponent includes $\cos45^\circ$. First sum the visits between M7 and M8. Then sum returns from M9 through BS4:
+\begin{align}
+ N&=1-r_7^*r_8^* D_f^2,&
+ f_7&=r_7+t_7^2 r_8^*D_f^2/N,& f_{78}&=t_7t_8 D_f/N,\\
+ N_9&=1-r_9^*\lambda_b^2 f_7,&
+ U&=t_9\lambda_b f_{78}/N_9,&
+ B&=p^6 r_{\rm BS2}\,U.
+ \label{filter}
+\end{align}
+To complete the map, let $f_8=r_8+t_8^2r_7^*D_f^2/N$. Take $n$ just after the squeezer and $y$ just before BS3 for the following optical coefficients. Then
+\begin{align}
+ I&=p^4\left(f_8+r_9^*\lambda_b^2 f_{78}^2/N_9\right),&
+ Y&=p^4U,\\
+ O&=p^6r_{\rm BS2}\left(r_9+t_9^2\lambda_b^2 f_7/N_9\right).
+\end{align}
+The two terms in $I$ are the reflection of the M7--M8 cavity and the wave that also visits M9. The two terms in $O$ correspond to reflection at M9 and entry into the cavity behind it. To form the measured $y$, apply the same local oscillator projection to $Y$ and $O$ and include the conjugate sideband.
+
+The six short propagation factors connect M6 to the filter and back via the routing ports. $U$ is the through amplitude of the three mirrors. It is called \file{J} locally in \file{two_pump_paths.py}, distinct from the pressure coupling. To verify $B$, cut the outgoing port \file{m6b}, launch a unit field and solve the stationary scattering matrix. The script \file{reference_checks.py} compares the returning field with Eq.~\eqref{filter} at 101 frequencies from 30 to 5000 Hz. A second drive at the squeezer gives the other column of the map. We test all four phase changes below against these two drives.
+
+\subsection{Which part of the optical spring changed?}
+In the one-coordinate model, clamp the external mirrors and impose differential motion. First terminate the return from the filter. Then reconnect it. The difference in the complex restoring force per unit displacement defines the filter contribution. This difference includes all subsequent round trips. It depends on the optics on both sides of M6.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+30 Hz, kN/m & Arms and M6 & Added by return & Full return\\\midrule
+Original & $171.6-21.8i$ & $994.4+311.6i$ & $1166.0+289.8i$\\
+7\% coating & $174.9-21.8i$ & $974.7+307.6i$ & $1149.6+285.8i$\\
+15\% coating & $213.9-20.3i$ & $716.5+248.3i$ & $930.4+228.0i$\\
+15\% joint repair & $171.6-21.8i$ & $994.4+311.6i$ & $1166.0+289.8i$\\\bottomrule
+\end{tabular}
+\end{center}
+These are two-sideband path sums with propagation delays from \file{spring.path}. The first column adds \file{K0} and \file{Kp}. The second is \file{Kf}. At 15\%, the local restoring component rises by about 42 kN/m while the filter contribution falls by about 278 kN/m. Measuring just the local optical spring would predict the wrong direction of the shift in the real part of $K$ at 30 Hz.
+
+\paragraph{From a stiffness to a resonance.}
+For $x\propto e^{2\pi zt}$ the mechanical poles satisfy $\mu(2\pi z)^2+K(z)=0$. We can estimate them without fitting a strain curve. Near the filter resonance neglect the metre-scale delays and write $B(z)\simeq\eta_f/(z+\beta)$. In Eq.~\eqref{filter}, put $p=1$ and collect the denominator $N N_9=A_f-C_fD_f^2$, with
+\[
+ A_f=1-r_9^*r_{\rm BS4}^2 r_7,\qquad
+ C_f=r_8^*\big[r_7^*-(1-\ell_7)r_{\rm BS4}^2 r_9^*\big].
+\]
+Divide by $D_f$ and expand $D_f^{\pm1}$ to first order in $z$. With $d_f=(2\pi L_f/c)(A_f+C_f)$ and $L_f=3000$ m,
+\[
+ \beta=(A_f-C_f)/d_f,\qquad
+ \eta_f=r_{\rm BS2}r_{\rm BS4}t_7t_8t_9/d_f.
+\]
+Put $\Lambda=\eta_f e^{-2i\nu}$ and $P(z)=(z+\beta)(q+W)-\Lambda(q-W^*)$. Substitution into Eq.~\eqref{feedback} gives
+\begin{equation}
+ G(z)=\frac{z+\beta-\Lambda}{P(z)},\qquad
+ K(z)=\frac{iJ}{2}\left[G(z)-\overline{G(\bar z)}\right].
+\end{equation}
+The bar on the argument keeps the same $z$ while conjugating the coefficients for the other sideband. Setting $\Lambda=0$ recovers $K_o$. Clearing the two denominators gives the polynomial in \file{study.predict}. Its original root $-5.49796+23.94019i$ Hz is close to the full delayed root $-5.49793+23.94172i$ Hz. The return enters through $\Lambda$, so keeping $W$ fixed can still move the root when $\nu$ changes.
+
+\section{A predictive repair}\label{recipe}
+\subsection{Choose the replacement coating and preserve the arm balance}
+The design target is the old complex $W$. After changing the coating, the real positive width $\gamma'$ must obey
+\begin{equation}
+ \gamma'\frac{1-r'}{1+r'}=\gamma\frac{1-r}{1+r}=W,\qquad
+ \gamma'=W\,\frac{1+r'}{1-r'} .
+\end{equation}
+The magnitude $|r'|$ is fixed by the new coating. The requirement that the last expression be real fixes the microscopic phase up to a branch choice.
+
 Given a new coating $R_6'$ choose the phase branch near the reference and solve
 \begin{align}
  \sin(2\phi')&=\frac{\Delta}{\Gamma}\frac{1-R_6'}{2\sqrt{R_6'}},&
@@ -87,21 +194,61 @@ This follows by separating the real and imaginary parts of $W$. A right-hand sid
 \begin{equation}
  T'=\frac{\epsilon_{\rm BS}T\gamma}{T\gamma+R\gamma'} .
 \end{equation}
-Solve the inner-mirror width equation for M2. In the 15\% example BS1 transmits 6.39736\%, M2 transmits 0.23531\% and the M6 deck phase becomes $91.64044^\circ$.
+Here $\epsilon_{\rm BS}=1-\ell_{\rm BS1}$ is the surviving BS1 power fraction. Solve the inner-mirror width equation for M2. In the 15\% example BS1 transmits 6.39736\%, M2 transmits 0.23531\% and the M6 deck phase becomes $91.64044^\circ$.
 
-The return wave crosses the boundary twice and acquires $-2\Delta\nu$. Add $\sqrt{2}\,\Delta\nu$ to the BS2 deck angle. The squeeze and readout paths each cross once. With $o=\Delta\nu+\Delta\alpha$, add $o/2$ to M8 and $-o/2$ to M7 and M9. These signs follow the propagation directions in this layout. Finally scale both pump powers by $J_{\rm old}/J_{\rm trial}$. In \file{study.py}, $J=kc\,g^2/\gamma$ where $g$ is a carrier overlap. For inner transmissions $T_j$, complex circulating fields $U_j$ and normalized inverse mass weights $w_i=\mu/m_i$, $\mu^{-1}=\sum_{i=1}^4 m_i^{-1}$,
+\subsection{Which phases still need repair?}
+Even with fixed $W$, $1+r'=2\gamma'/(\gamma'+W)$, hence $\nu'=-\arg(\gamma'+W)$. Write $\Delta\nu=\nu'-\nu$ and $\Delta\alpha=\alpha'-\alpha$. At fixed $J,\delta$ the coefficients change by
+\begin{align}
+ A_o'&=A_o e^{-2i \Delta\nu},& a_o'&=a_o e^{i(\Delta\alpha-\Delta\nu)},\\
+ L_o'&=L_o e^{-i(\Delta\alpha+\Delta\nu)},& K_o'&=K_o .
+\end{align}
+Let $\sigma=\Delta\alpha+\Delta\nu$ and $\rho=\Delta\alpha-\Delta\nu$. Substitution gives $x'=x$, $F_o'=F_o$ and $u'=e^{i\rho}u$ whenever $v'=e^{i\sigma}v$. To keep the same measured response in Eq.~\eqref{ports}, a sufficient set of conditions is
+\begin{equation}
+ I'=e^{i\sigma} I,\quad B'=e^{2i \Delta\nu}B,\quad O'=e^{-i\rho}O,\quad Y'=Y.
+ \label{phasefix}
+\end{equation}
+Thus $B'A_o'=BA_o$ and $B'u'=e^{i\sigma}Bu$. Both terms entering $v$ rotate together. Matching just their relative angle would leave the amplitudes and the readout unchecked.
+
+\paragraph{From these conditions to mirror settings.}
+Shift BS2 by $\sqrt{2}\,\Delta\nu$, M8 by $\sigma/2$ and M7 and M9 by $-\sigma/2$ in deck angles. Use consistent angular units. In Eq.~\eqref{filter}, $r_7$ and $r_9$ rotate by $-\sigma$ and $r_8$ by $+\sigma$. This leaves $N,N_9,U$ unchanged. BS2 therefore gives exactly the required return rotation. The input-side reflection $f_8+r_9^*(\lambda_b f_{78})^2/N_9$ rotates by $+\sigma$. The other reflection $r_9+t_9^2\lambda_b^2 f_7/N_9$ rotates by $-\sigma$, which combines with BS2 to give $2\Delta\nu-\sigma=-\rho$. The bypass uses $U$ directly. At 15\% the joint solution gives $\Delta\nu=-0.196255^\circ$ with $|\Delta\alpha|<10^{-7}$ degrees. The BS2 setting moves by $-0.277547^\circ$, M8 by $-0.098128^\circ$ and M7 and M9 each by $+0.098128^\circ$. These are fixed-mirror path identities with a fixed readout reference. Residual carrier leakage and auxiliary mirror motion are tested numerically.
+
+\subsection{Set the pumps and check the losses}
+In \file{study.py}, $J=kc\,g^2/\gamma$. To evaluate $g$, solve the new steady optical field at the old pump powers. With inner transmissions $T_j$, carrier fields $U_j$ incident from inside each arm and normalized inverse mass weights $w_i=\mu/m_i$, $\mu^{-1}=\sum_{i=1}^4 m_i^{-1}$, the overlap is
+
 \begin{equation}
  g=\frac{1}{\pi L}\sum_{j=X,Y}
  \frac{p_j\sqrt{T_j/T}\,|U_j|}{1+v_j}
  \left[w_{{\rm outer},j}+(1-T_j/4)w_{{\rm inner},j}\right],
  \quad(p_X,p_Y)=(1,\sqrt R).
 \end{equation}
-This keeps the reduced pressure strength fixed. It assumes similar arm losses and unchanged masses. Matching a pole cannot recreate an independently injected loss field.
+At fixed optics scaling the two pump powers by the same factor $\eta$ multiplies both carrier fields by $\sqrt\eta$. With $g_{\rm trial}$ calculated after the edits, the required factor is
+\begin{equation}
+ \frac{P_i'}{P_i}=\eta=\frac{J}{J_{\rm trial}}
+ =\frac{\gamma'}{\gamma}\left(\frac{g}{g_{\rm trial}}\right)^2,\qquad i=1,2.
+\end{equation}
+The local oscillator L3 is held fixed. For the joint repair $\gamma'/\gamma=0.745473$ yet $\eta=0.999999579$. Using only the bandwidth ratio would leave $J$ at 74.55\% of target. The arm overlap has already changed. Rescaling the pumps does not move the stationary optical pole in this linear model.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Quantity & Original & 15\% joint repair\\\midrule
+M6 deck phase (degrees) &92.727265&91.640436\\
+BS1 / M2 transmission (\%) &4.8480 / 0.2392&6.39736 / 0.23531\\
+$\gamma$ (Hz) &281.03045&209.50056\\
+$W$ (Hz) &$472.759+24.656i$ &$472.759+24.656i$\\
+$\nu$ (degrees) &$-1.87346$&$-2.06971$\\
+$\delta_X$ (Hz) &0.0745528751&0.0745528760\\
+L1 / L2 power (W) &34.650000 / 35.630000&34.649985 / 35.629985\\\bottomrule
+\end{tabular}
+\end{center}
+The model takes $\delta$ from the unchanged Y arm, $0.0745528775$ Hz. The two 4 km lengths, end transmissions and parasitic losses stay fixed. Re-evaluating $\delta_X$ from the arm formula shows the approximation is adequate here. No extra loss is introduced. A new loss port would inject independent vacuum even if another adjustment recovered the same width.
+
+\subsection{Which parts of the repair matter?}
+The counterfactuals below use the same 15\% coating. The first five fits vary two knobs to recover the mechanical pole. The $W$-only test changes M6 phase and BS1 transmission with M2 fixed. The optical tests separate the BS2 return rotation from the M7--M9 injection and readout rotations. Only the joint construction also targets the original arm mixing. The last row independently fits the mechanical pole while enforcing the auxiliary constraints.
 
 \begin{table}[!htb]\centering\small
-\caption{Tests at 15\% M6 reflectivity. The five two-component repairs recover the complex free-plant pole $z=-5.49793+23.94172i$ Hz. These are diagnostic edits with no power cap. The last column is the largest absolute fractional ASD error across 2401 logarithmic points, expressed in percent.}
+\caption{Tests at 15\% M6 reflectivity.\label{ablate} The five two-component repairs recover the complex free-plant pole $z=-5.49793+23.94172i$ Hz. These are diagnostic edits with no power cap. The pole column gives the imaginary part. The last column is the largest absolute fractional ASD error across 2401 logarithmic points, expressed in percent.}
 \begin{tabular}{@{}lrrr@{}}\toprule
-Settings or invariant & Ring (Hz) & ASD at 30 Hz & Max. error (\%)\\\midrule
+Settings or invariant & Pole (Hz) & ASD at 30 Hz & Max. error (\%)\\\midrule
 Reference (6.5695\%) &23.942&2.602&0\\
 Coating alone&20.481&69.509&2571\\\midrule
 M6 phase and BS1 transmission&23.942&3.273&25.77\\
@@ -111,18 +258,22 @@ M6 and BS2 phases&23.942&115.076&7709\\
 M6 and M8 phases&23.942&139.492&9764\\\midrule
 $W$ alone&24.123&3.655&40.44\\
 $W,J$&24.145&3.863&48.45\\
-$W,J$ and phases&23.942&2.628&1.00\\
+$W,J$ and return phase only&23.942&3.192&22.65\\
+$W,J$ and injection/readout phases only&24.145&5.185&99.24\\
+$W,J$ and all phases&23.942&2.628&1.00\\
 Add arm mixing&23.942&2.603&0.02882\\
 Pole with mixing, phases and $J$&23.942&2.603&0.02818\\\bottomrule
 \end{tabular}
 \end{table}
+Table~\ref{ablate} shows why neither spring frequency nor $W$ alone suffices. The return correction alone almost restores the mechanical pole but leaves a 22.65\% noise error. Using both phase corrections reduces this to 1.00\%. Several partial repairs increase the error. The rows compare constraints rather than successive improvements.
+
 A fair control gives the mechanical fit the same auxiliary freedoms. Starting from the original deck, continue the pole solution in ten steps while independently restoring the mixing, carrier overlap and phases. This finds $W=472.75845+24.65545i$ Hz. Both methods work. The value of $W$ is a constructive relation between physical settings. These tests establish neither uniqueness nor a new type of optical spring.
 
 \fig{.97}{repairs}{The repaired and starting spectra nearly coincide. Lower panels show $100(Q'/Q-1)$ using strain ASD $Q$. The maximum errors in complex signal $|H'/H-1|$ are 0.0120\% and 0.0143\%, respectively.}
 
 \fig{.95}{coatings}{A paired sweep over 72 coatings. At 31.7\% the uncorrected and repaired ASDs are 176.919 and 2.605. At 88\% they are 900.526 and 2.653. At 99.9\% even the repaired ASD is 6.707. Loss and propagation omitted by the reduction matter in the extreme limit.}
 
-The one-coordinate prediction uses the full optical network, projects the mechanics onto differential arm motion and evaluates the resulting Schur complement before checking the full response. It predicts 2.60348 for the joint repair and 69.524 for the bare edit. The delayed model gives 2.60307 and 69.509. The run records settings and predictions before scoring. These are retrospective reproductions of known cases.
+Figures~\ref{fig:repairs} and \ref{fig:coatings} compare both the shape of the spectra and the range of useful coatings. The one-coordinate prediction uses the full optical network, projects the mechanics onto differential arm motion and evaluates the resulting Schur complement before checking the full response. It predicts 2.60348 for the joint repair and 69.524 for the bare edit. The delayed model gives 2.60307 and 69.509. The run records settings and predictions before scoring. These are retrospective reproductions of known cases.
 
 Require both the largest ASD error and the largest complex signal error to be below 1\%. Of 72 coating repairs, 56 pass. Of 25 phase repairs, 23 pass. We also varied the parent detector's tuning eight ways and applied five coatings to each. All 40 repairs pass relative to their own parent. At 31.7\% omitting any one of seven optical corrections fails this test. These rates depend on the sampled settings and tolerance.
 
@@ -167,7 +318,7 @@ At 45\% with the reflector moved, $-2\pi f\,\Delta L_{\rm eff}/c$ predicts $-5.6
 
 \section{A separate seven-mirror design}
 \fig{.60}{seven}{P7b uses one split arm pump, an independent readout reference (LO), and two filter mirrors. The seven labeled moving mirrors are M1--M5, M7 and M8. The arrows at the routing optics denote the direction of the idealized ports.}
-The eight-mirror construction is an equivalence test. For P7b we also dispense with M9 and its auxiliary splitters, redesign the filter and optimize a new operating point. Write $A,B$ here for the magnitudes of the two readout sideband coefficients, $R_s$ for the squeeze variance ratio and $\psi$ for the ideal angle. Expanding the two squared quadrature magnitudes gives
+The eight-mirror construction is an equivalence test. For P7b (Fig.~\ref{fig:seven}) we also dispense with M9 and its auxiliary splitters, redesign the filter and optimize a new operating point. Write $A,B$ here for the magnitudes of the two readout sideband coefficients, $R_s$ for the squeeze variance ratio and $\psi$ for the ideal angle. Expanding the two squared quadrature magnitudes gives
 \begin{equation}
  Q^2=V+\frac{(A+B)^2}{R_s}+R_s(A-B)^2+
  4AB(R_s-R_s^{-1})\sin^2(\psi-\psi_0).
@@ -186,7 +337,7 @@ P7b &7&3.466&69.83&185.0&5.163&6.044\\\bottomrule
 \end{table}
 
 \fig{.95}{controlled}{The same 30--5000 Hz band with feedback. The quantum curves nearly meet at 30 Hz. The combined ASDs there are 53.36 for the split nine-mirror design and 9.03 for P7b.}
-The largest change at 30 Hz is the modeled laser amplitude contribution, which falls from 52.50 to 0.07. The sensor contribution remains near 8.09. Both designs use a split pump here. The comparison cannot assign the gain to a change of source count alone. The arm powers help explain the result. For common fractional power noise $\epsilon$ well above the suspension resonances, each mirror receives a fluctuating force of order $2\epsilon P/c$. The leading differential length is
+In Fig.~\ref{fig:controlled} the largest change at 30 Hz is the modeled laser amplitude contribution, which falls from 52.50 to 0.07. The sensor contribution remains near 8.09. Both designs use a split pump here. The comparison cannot assign the gain to a change of source count alone. The arm powers help explain the result. For common fractional power noise $\epsilon$ well above the suspension resonances, each mirror receives a fluctuating force of order $2\epsilon P/c$. The leading differential length is
 \[
  \delta L_X-\delta L_Y\simeq-\frac{2\epsilon}{c(2\pi f)^2}(\mathcal P_X-\mathcal P_Y),\qquad
  \mathcal P_j=P_j(1/m_{j1}+1/m_{j2}).
@@ -219,6 +370,15 @@ Retuned nine &5.200&5.965&5.965&5.964\\\bottomrule
 P7b leads on quantum noise among these cases. Fast7 has the lowest combined mean. Retuning nine mirrors almost reproduces N7M. This supports simplification at comparable performance and leaves the best possible topology open.
 
 \section{Reproduction and interpretation}
+\paragraph{What to test first.}
+Use the same external input and calibration for both passes. In \file{free.csv}, combine \file{d_re} with \file{m_re} and \file{d_im} with \file{m_im} before taking the magnitude. Compare it to \file{residual}. The remaining independent contribution is $\sqrt{Q_{30}^2-|d+m|^2}$ in the same units. This is the quickest way to distinguish a cancellation error from a change in the entire noise budget.
+
+\paragraph{What counts as an equivalent detector?}
+Compare \file{maxQ} and \file{maxH} to 0.01 using their full-precision values. The former measures amplitude only. The latter also tests the signal phase. Neither metric is a check of every independent vacuum transfer, robustness to fabrication errors or feedback stability. Those require separate tests. The narrow mathematical statement in Eq.~\eqref{phasefix} concerns the reduced map for a specified drive. The actual detector is tested by solving the delayed network without discarding other mirror coordinates.
+
+\paragraph{Commands and outputs.}
+For a single intervention run \file{python broadband/example.py 0.15}. It writes three decks and prints all changed settings. Run \file{python reference_checks.py} to inspect the trial coupling, loss widths, path sum and phase check. See the \href{https://github.com/hasithv/gw-interferometry/blob/main/GUIDE.md}{figure and data index} for row names and units.
+
 Run \file{python reproduce.py --study broadband} at repository root. Add \file{--kat} for independent FINESSE 2 free spectra. Files \file{free.csv}, \file{predictions.csv}, \file{transfer.csv} and \file{controlled.csv} in \file{replay/} give the interventions, predictions, transfer and stability checks. The reduction uses familiar optical scaling and quantum correlations \cite{scale,review}. The specific inverse settings and their failure tests are the contribution of this numerical case study.
 \begin{thebibliography}{9}\small
 \bibitem{zoo} M. Krenn, Y. Drori and R. X. Adhikari, \href{https://doi.org/10.1103/PhysRevX.15.021012}{Phys. Rev. X \textbf{15}, 021012 (2025)}. \href{https://github.com/artificial-scientist-lab/GWDetectorZoo}{Detector Zoo files}.

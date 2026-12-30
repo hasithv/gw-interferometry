@@ -4,6 +4,8 @@ How much can we change an interferometer before its readout notices? How much ca
 
 This repository accompanies two numerical investigations. The reports explain the models and the experiments that could have disproved them. The code reconstructs the optical settings, computes the spectra and checks them against saved results. All performance numbers are simulations.
 
+**Coming from the [blog post](https://hasithv.github.io/posts/gw-detector-broadband/)?** The [figure and data index](GUIDE.md) connects each figure to the derivation, simulation inputs and table rows. For the worked 15% repair, see sections 3–4 of the broadband report. The beam report separates the three power comparisons in section 4.
+
 | Study | Read the manuscript | Run the study | Inspect the numbers |
 |---|---|---|---|
 | Zoo Broadband, M6 and the seven-mirror redesign | [PDF](reports/broadband.pdf) · [LaTeX](reports/broadband.tex) | [Broadband guide](broadband/README.md) | [Repairs](results/free.csv) · [Transfer](results/transfer.csv) · [Control](results/controlled.csv) |
@@ -37,15 +39,19 @@ cd gw-interferometry
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python reference_checks.py
 python reproduce.py
+python reference_checks.py --replay
 ```
+
+[reference_checks.py](reference_checks.py) checks the optical path sums, pump calculation, spring components and figure values using the original decks and saved tables. Its optional `--replay` mode reads the regenerated spectra and intervention rows after both studies have run. The tilt scans and reference budget come from the archived inputs in both modes.
 
 Run one study with `python reproduce.py --study broadband` or `python reproduce.py --study beams`. For a fast first experiment try `python broadband/example.py 0.15`. Replace `0.15` with `0.999` to see a failure.
 
 - **Offline replay** generates fresh tables and plots under `replay/`. The [publication tables](results/) stay unchanged. The broadband calculation solves the delayed network from its decks. The beam calculation starts from saved two-arm responses and recomputes mechanical coupling, readout optimization, noise and range.
 - **Independent checks** use [FINESSE 2](broadband/README.md#independent-optical-check), or [reconstruct fields from public mirror maps](beams/README.md#rebuild-the-fields). Both studies include the final local design searches from saved starting points. Repeating the historical global discovery searches is outside this release.
 - **Read the data** using the [input provenance and table guide](DATA.md). The broadband ASD uses scaled units and a 30–5,000 Hz band. Beam ASDs use SI units and the range integral spans 3–6,000 Hz. The two studies have separate noise assumptions.
-- **Build the reports** with [Tectonic](https://tectonic-typesetting.github.io/). The LaTeX sources use regular article layout. From `reports/` run `tectonic broadband.tex` and `tectonic beams.tex`. Static schematics and publication plots live in [figures](reports/figures/). To use recalculated plots, copy the five PNGs from `replay/` there first.
+- **Build the reports** with [Tectonic](https://tectonic-typesetting.github.io/). The LaTeX sources use regular article layout. From `reports/` run `tectonic broadband.tex` and `tectonic beams.tex`. Static schematics and publication plots live in [figures](reports/figures/). To use recalculated plots, copy the six PNGs from `replay/` there first.
 
 The reference replay used CPython 3.12.13, NumPy 2.5.5, SciPy 1.18.1 and Matplotlib 3.11.2 on macOS. Small differences across BLAS libraries and optimizer versions are expected. Use [the tested versions](requirements-tested.txt) for a closer comparison. Assertions are part of the checks, so leave Python optimization off.
 

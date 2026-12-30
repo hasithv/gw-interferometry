@@ -204,6 +204,41 @@ def beams():
         axes[0].legend(fontsize=8, ncol=2, loc="upper right")
         axes[0].set_ylabel("Strain ASD (scaled)")
         finish("beams")
+        fig, axes = plt.subplots(
+            1, 2, figsize=(8.3, 2.85), layout="constrained", width_ratios=[1, 1.3]
+        )
+        f = z["Hz"]
+        for key, label, color, style in [
+            ("Opt", "Optimistic", purple, ":"),
+            ("O12_c", "Ring (12)", navy, "-."),
+            ("cone17", "Cone", rust, "--"),
+            ("C5", "C5", teal, "-"),
+        ]:
+            q = z[key + "_firm"]
+            axes[0].loglog(f, q * 1e24, color=color, ls=style, lw=1.3)
+            if key != "C5":
+                axes[1].semilogx(
+                    f, 100 * (1 - z["C5_firm"] / q), color=color, ls=style, label=label
+                )
+        axes[0].axvspan(30, 300, color=teal, alpha=0.09)
+        axes[0].set(
+            title="Common 340 W ceiling",
+            ylabel="Strain ASD (scaled)",
+            xlabel="Frequency (Hz)",
+            ylim=(0.65, 100),
+        )
+        grid(axes[0], [10, 30, 100, 300, 1000, 3000])
+        axes[1].axhline(0, color=gray, lw=0.8)
+        axes[1].set(
+            title="Where does C5 help?",
+            ylabel="ASD reduction (%)",
+            xlabel="Frequency (Hz)",
+            ylim=(-4, 26),
+        )
+        axes[1].plot([36.4], [0], "o", ms=4, color=rust)
+        axes[1].legend(ncol=3, fontsize=8, loc="upper left", columnspacing=1)
+        grid(axes[1], [30, 40, 60, 100, 150, 200, 300])
+        finish("midband")
     fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.05), layout="constrained")
     for k, label, color in [
         ("cone17", "Cone", rust),

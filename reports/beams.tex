@@ -5,6 +5,7 @@
 \begin{abstract}
 Can the input and end mirrors of a gravitational-wave detector share one resonant field while sampling different surface areas? In a 4 km cavity model the asymmetric prescription C5 gives equivalent spot radii of 132 and 161 mm. At a 1 MW mean arm target with opposing mirror tilts of 3 nrad, the projected binary neutron star range rises from 439 to 699 Mpc relative to our baseline Gaussian calculation. Against a reconstructed conical design the gain is only 1\% at equal circulating power. C5 needs about half as much laser power to reach that operating point. We trace this difference to the perturbed optical fields and quantify the dependence on aperture and low-order mirror correction.
 \end{abstract}
+\textbf{Guide to the \href{https://hasithv.github.io/posts/gw-detector-broadband/}{companion post}.} Its beam table asks what wider spots buy at a target arm power. The strain plot asks what each design can sustain with the same laser budget. The tilt plot holds the original recycling setting fixed. Section~\ref{compare} separates those tests. This study uses its own 4 km detector model and reference noise budget. It does not retrofit C5 to Zoo Broadband.
 
 \section{What a broad beam buys}
 Light samples an average of the moving mirror surface. For a normalized intensity $w=I/\int I\,dA$ and a local displacement $u$ the measured displacement is $x=\int wu\,dA$. Its spectrum depends on the correlations of different patches,
@@ -15,7 +16,15 @@ When these correlations are short compared with the beam size, $S_x$ is proporti
 
 \fig{.54}{spots}{A single resonant field makes two different spots. The input mirror admits the injected field. The end mirror can use more of its coated surface. Spot images show normalized intensity.}
 
-In the reference coating budget the input and end mirrors contribute approximately 32\% and 68\% of the coating Brownian power at 100 Hz. A broad end spot therefore earns a large thermal benefit. The injected field also has to pass through a 170 mm radius launch pupil. Putting the broadest spot there can waste power. These constraints motivate the asymmetric design.
+In the reference coating budget the input and end mirrors contribute approximately 32\% and 68\% of the coating Brownian power at 100 Hz. A broad end spot therefore earns a large thermal benefit. The injected field also has to pass through a 170 mm radius launch pupil. Putting the broadest spot there can waste power. These constraints motivate the asymmetric design in Fig.~\ref{fig:spots}.
+
+\paragraph{How much can the areas alone explain?}
+For uncorrelated mirrors, powers add. In the local approximation, using the areas in Table~\ref{nominal} in cm$^2$ and the reference input and end fractions gives
+\begin{equation}
+ \frac{\sqrt{S^{\rm C5}_{\rm coat}}}{\sqrt{S^{\rm G}_{\rm coat}}}
+ \simeq\sqrt{0.32\frac{88}{548}+0.68\frac{121}{810}}=0.391.
+\end{equation}
+Here G denotes the baseline Gaussian. This check predicts a factor of 2.56 in coating amplitude. The numerical calculation gives $0.4430/1.3875=0.319$ at 100 Hz. It uses the readout's actual spatial weight and a finite elastic mirror. Area gives the direction and approximate scale of the effect. It cannot predict the full gain or the strain sensitivity by itself.
 
 \section{Designing two spots that propagate into one another}
 The profiles of the two spots cannot be chosen independently. Removing the spherical phase from the axisymmetric Fresnel integral leaves a finite Hankel transform. With radial quadrature weights $b_j$ for $r\,dr$, the matrix in power-normalized coordinates is
@@ -51,7 +60,20 @@ Clip $c$ to $\pm8$ nm and apply $c(x-\langle x\rangle)$ once for all tilts. Both
 \subsection{What is recomputed}
 For each arm solve the perturbed carrier and sidebands. Store the complex reflected ports, displacement response and vacuum covariance. For each power, reintroduce radiation-pressure motion and recombine the two arms with the recycling optics. The squeezed input has 18 dB squeezing with 10 mrad jitter, injection and output efficiencies of 96\% and 96.5\%, extraction loss of 500 ppm and filter loss of 30 ppm. Vacuum entering through loss dilutes the benefit.
 
-The quantum budget uses a calibrated ratio. Compute the perturbed noise power divided by squared gravitational-wave transfer, interpolate its log correction to a smooth optical model and multiply the published reference quantum spectrum by the predicted change relative to its reference setting. For thermal noise we perturb the mirror surface and propagate the readout backward. The product of the forward field and adjoint field gives a spatial displacement weight that can differ from the circulating intensity. The finite-cylinder solver uses this pressure distribution to evaluate relative elastic dissipation. We rescale the reference thermal spectra with these ratios. Other reference terms include suspension, gas, seismic and Newtonian noise. We use the baseline and optimistic projections of Sun et al.\ \cite{asharp}. In the optimistic proxy, classical terms stay fixed at the optimistic target while the Gaussian optical response changes. This proxy does not establish that such coatings can be made.
+\paragraph{From optical ports to the quantum term.}
+Let $N_j$ be the detected noise variance in vacuum units at optical sample $f_j$, $h_j$ the magnitude of the signal transfer before detection loss, $V_0$ the vacuum normalization and $\eta_o$ the detection efficiency. The 61 optical samples provide
+\[
+ S_{\rm raw}(f_j)=\frac{V_0N_j}{\eta_o h_j^2}.
+\]
+A smooth cavity model $M$ supplies the frequency dependence between samples. Let $M_0$ denote that model at its reference tuning and $S_{Q,0}$ the reference quantum power spectrum. We evaluate
+\begin{equation}
+ S_Q(f)=S_{Q,0}(f)\,\frac{M(f)}{M_0(f)}
+ \exp\!\left\{\mathcal I_{\log f}\!\left[\log\frac{S_{\rm raw}(f_j)}{M(f_j)}\right]\right\}.
+\end{equation}
+$\mathcal I$ is a shape-preserving cubic interpolant in log frequency. We also interpolate $\log M$ to obtain the anchors $M(f_j)$. If the optical calculation agrees with the smooth reference at the reference tuning, we recover $S_{Q,0}$. This makes the calibration assumption in \file{beams/ports.py} explicit. Features narrower than the sampling interval in the correction can be missed.
+
+\paragraph{Adding thermal and other noise.}
+We add independent power spectra, $S_h=S_Q+\sum_i S_i$, before taking the square root to plot the amplitude spectral density (ASD). For thermal noise we perturb the mirror surface and propagate the readout backward. The product of the forward field and adjoint field gives a spatial displacement weight that can differ from the circulating intensity. The finite-cylinder solver uses this pressure distribution to evaluate relative elastic dissipation. We rescale the reference thermal spectra with these ratios. Other reference terms include suspension, gas, seismic and Newtonian noise. We use the baseline and optimistic projections of Sun et al.\ \cite{asharp}. In the optimistic proxy, classical terms stay fixed at the optimistic target while the Gaussian optical response changes. This proxy does not establish that such coatings can be made.
 
 \subsection{The astrophysical metric}
 Use a single detector, a source-frame nonspinning $1.4+1.4\,M_\odot$ binary, IMRPhenomD amplitudes without tidal corrections, and a threshold of 8. For optimal orientation at redshift $z$,
@@ -63,12 +85,12 @@ Use a single detector, a source-frame nonspinning $1.4+1.4\,M_\odot$ binary, IMR
 \end{equation}
 $D_c$ is comoving distance in a flat cosmology with $\Omega_m=0.3065$ and $H_0=67.9$ km/s/Mpc. The probability averages antenna response and inclination. The factor $1/(1+z)$ converts source time to observer time. We tabulate orientations using $2^{20}$ Sobol points and evaluate the final range over 768 redshift bins. This distance summarizes a sensitive volume for a constant source-frame rate. It is neither a horizon nor a detection count.
 
-\section{Three comparisons that answer different questions}
+\section{Three comparisons that answer different questions}\label{compare}
 \subsection{Targeting 1 MW}
 Set the power recycling transmission at 1 nrad. For each design adjust squeezing filter width and detuning between 15 and 60 Hz, and signal recycling transmission between 25 and 55\%. Use at most 260 simplex evaluations per fit with reference settings as fallbacks. Hold those settings at 3 nrad, adjusting laser power up to 340 W to reach the target. Arm power means the mean of X and Y.
 
 \begin{table}[!htb]\centering\small
-\caption{The nominal comparison at opposing 3 nrad. Both designs reach 1 MW per arm. The radii and areas describe the ideal modes. The ASDs include the specified perturbation and have units $10^{-24}/\sqrt{\mathrm{Hz}}$.}
+\caption{\label{nominal}The nominal comparison at opposing 3 nrad. Both designs reach 1 MW per arm. The radii and areas describe the ideal modes. The ASDs include the specified perturbation and have units $10^{-24}/\sqrt{\mathrm{Hz}}$.}
 \begin{tabular}{@{}lrr@{}}\toprule
 Quantity & Gaussian & C5 \\\midrule
 Equivalent input / end radii (mm)&53.0 / 62.0&132.1 / 160.5\\
@@ -79,6 +101,12 @@ Required laser power (W)&222.5&304.9\\
 Binary neutron star range (Mpc)&439.4&698.7\\\bottomrule
 \end{tabular}
 \end{table}
+
+With a fixed optical configuration, power rises linearly with delivered laser watts. If $W_{\rm req}$ is the laser demand for 1 MW under the prescribed tilt, then
+\[
+ \frac{P_{\rm actual}}{1\,\mathrm{MW}}=\min\!\left(1,\frac{340\,\mathrm{W}}{W_{\rm req}}\right).
+\]
+Figure~\ref{fig:tilts} plots $W_{\rm req}$ even above the cap. A point above the horizontal line indicates a shortfall.
 
 The coating contribution falls by a factor of 3.13. The total falls by 1.94 because other components remain. The conical design \cite{cone} is a much harder test. Its coating ASD is 0.4513 in the same units. At 1 nrad its range is 695.9 Mpc versus 699.6 for C5. At 3 nrad its demand reaches 708.8 W, so the cap limits it to 0.480 MW. Its original readout then yields just 295.2 Mpc. Retuning at that power raises the result to 648.8 Mpc, and allowing the requested 708.8 W gives 693.0 Mpc with the original tune. The 295.2 Mpc result mostly diagnoses a mismatched operating point.
 
@@ -112,6 +140,22 @@ Baseline Gaussian &111.3&428.2&1.500&444.0&200.3\\\bottomrule
 
 C5 improves on the reconstructed cone by 0.97\% at equal power and 6.98\% at the shared ceiling. From 1 to 3 nrad the cone's round-trip diffraction loss rises from 28.75 to 147.22 ppm. C5 moves from 8.15 to 11.24 ppm. The cone crosses the 340 W limit near 1.53 nrad and C5 near 3.59 nrad with the nominal recycling settings. The cone still wins the 10--30 Hz diagnostic. Lower circulating power reduces radiation-pressure noise there.
 
+\subsection{Where the spectra cross}
+Figure~\ref{fig:beams} compares powers. Figure~\ref{fig:midband} resolves the smaller differences within the 340 W case. For a competing design $i$ we plot $100(1-\sqrt{S_h^{\rm C5}/S_h^i})$. A negative value means the competitor has lower noise. The narrow peak near 725 Hz is inherited from suspension noise. At 724.70 Hz the \file{sus} array in \file{beams/reference.npz} reaches $7.86\times10^{-24}/\sqrt{\mathrm{Hz}}$ while the reference quantum amplitude is $0.89\times10^{-24}/\sqrt{\mathrm{Hz}}$. The beam calculation does not model the suspension resonance independently.
+
+\fig{.99}{midband}{Opposing 3 nrad at sustainable power. The shaded band at left is expanded at right. The orange dot marks the cone crossing near 36.4 Hz. ASDs at left are in $10^{-24}/\sqrt{\mathrm{Hz}}$.}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+ASD ($10^{-24}/\sqrt{\mathrm{Hz}}$) &30 Hz&50 Hz&100 Hz&200 Hz&300 Hz\\\midrule
+C5 &2.556&1.304&0.894&0.838&0.859\\
+Reconstructed cone &2.514&1.337&1.004&1.007&1.093\\
+Ring, 12 terms &2.712&1.477&1.026&0.901&0.884\\
+Optimistic Gaussian &2.792&1.567&1.099&0.952&0.922\\\bottomrule
+\end{tabular}
+\end{center}
+The entries interpolate the ASD linearly in frequency. C5 is lower than the cone on 833 of the 909 saved samples between 30 and 300 Hz. The single sign change lies between 36.326 and 36.419 Hz. C5 is lower than the 12-term ring and optimistic Gaussian on all 909. The sample count locates the advantage. Only the waveform integral weights it by the information available from a binary.
+
 \section{What could reverse the result?}
 \textbf{Surface correction.} Removing only the final quadratic end correction raises C5 demand at 3 nrad from 304.9 to 395.5 W. Only 0.860 MW remains within budget. The result depends on maintaining a precisely corrected operating surface.
 
@@ -119,10 +163,13 @@ C5 improves on the reconstructed cone by 0.97\% at equal power and 6.98\% at the
 
 \textbf{Reconstruction.} The simulated cone is a reconstruction. The small equal-power difference cannot establish superiority over the published family. The same readout tuning budget leaves unequal historical search effort on shapes. A stronger test would use independent surfaces, several tilt axes, realistic mode generation, a power reserve and measured control spectra.
 
+\subsection{How much angular margin is available?}
+At 3 nrad C5 has $340-304.86=35.14$ W of nominal headroom. Its next crossing of the static limit is only $3.59-3=0.59$ nrad away along this particular path. The cone would need an additional 369 W at the same tilt. The cost of omitting the quadratic correction for C5 exceeds its entire margin. A useful follow-up would vary both mirrors independently and repeat the calculation for new surfaces. Such a test would separate alignment tolerance from the effect of the particular correction map.
+
 \subsection{Checks and reproduction}
 The largest recorded vacuum-closure residual is $1.17\times10^{-14}$. Relative quantum power-spectrum replay error stays below $2.6\times10^{-13}$ and adjoint perturbation error below $3.8\times10^{-7}$. Up to 4.01\% of the squared pressure profile lies outside the finite expansion before a local coating correction. Numerical consistency does not quantify model uncertainty.
 
-Run \file{python reproduce.py --study beams}. The reference comparison and full spectra are in \file{results/comparison.csv} and \file{results/beam-spectra.csv}. See \file{beams/README.md} for the independent map rebuild, aperture test, calibration and candidate search.
+Run \file{python reproduce.py --study beams}. The \href{https://github.com/hasithv/gw-interferometry/blob/main/GUIDE.md}{figure and data index} maps each comparison to its columns. Run \file{python reference_checks.py} for the crossover and tilt checks. The reference comparison and full spectra are in \file{results/comparison.csv} and \file{results/beam-spectra.csv}. See \file{beams/README.md} for the independent map rebuild, aperture test, calibration and candidate search.
 \begin{thebibliography}{9}\small
 \bibitem{asym} Poplavskiy et al., asymmetric cavities, \arx{2005.02033}.
 \bibitem{limits} V. Pierro et al., thermal-noise bounds, \arx{0707.0579}.
